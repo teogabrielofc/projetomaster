@@ -2,7 +2,7 @@ use axum::extract::{FromRequest, FromRequestParts, Request};
 use axum::http::{header, HeaderMap, HeaderValue, StatusCode};
 use axum::response::{IntoResponse, Response};
 use base64::Engine;
-use chrono::{NaiveDateTime, Timelike, Utc};
+use chrono::{Duration as ChronoDuration, NaiveDateTime, Timelike, Utc};
 use hmac::{Hmac, Mac};
 use rand::Rng;
 use serde_json::{json, Map, Value};
@@ -12,6 +12,20 @@ use crate::models::{iso, CommentReplyRow, Game, GamePlayerWithUser, Order, Packa
 
 pub const LEGACY_RESPONSE_KEY: &[u8] = b"kj9T6NgLyGz0ehs6";
 pub const COMMENT_KEY: &[u8] = b"GybSD2Dxmhxk3IPC";
+
+// The community server grants every account full VIP and free shop/minigame
+// unlocks. Keep the same values everywhere the APK reads VIP or wallet state.
+pub const FREE_VIP_LEVEL: i32 = 4;
+pub const FREE_VIP_DAYS: i64 = 36_500;
+pub const FREE_BALANCE: f64 = 999_999_999.0;
+
+pub fn free_vip_expire_at() -> NaiveDateTime {
+    Utc::now().naive_utc() + ChronoDuration::days(FREE_VIP_DAYS)
+}
+
+pub fn free_vip_expire_date() -> String {
+    format_vip_expire_date(&free_vip_expire_at())
+}
 const ROOM_TOKEN_ISSUER: &str = "projeto-master";
 const ROOM_TOKEN_AUDIENCE: &str = "multiplayer-room";
 const ROOM_TOKEN_PURPOSE: &str = "room-auth";
@@ -569,7 +583,8 @@ pub fn legacy_user_id_str(value: &str) -> i64 {
 // ---------------------------------------------------------------------------
 
 pub fn format_user_simple(user: &User) -> Value {
-    let vip_level = user.vip_level;
+    let vip_level = FREE_VIP_LEVEL;
+    let vip_expire_date = free_vip_expire_date();
     let sex = user.sex.unwrap_or(0);
     let nickname = user.nickname.clone().filter(|n| !n.is_empty()).unwrap_or_else(|| "googleUser".into());
     let uid_key = if !user.uid.is_empty() { user.uid.clone() }
@@ -596,10 +611,10 @@ pub fn format_user_simple(user: &User) -> Value {
         "facebookId": "",
         "twitterName": "",
         "twitterId": "",
-        "vipIsExpire": true,
+        "vipIsExpire": false,
         "vipLevel": vip_level,
         "vipType": 1,
-        "vipExpireDate": user.vip_expire_date.as_ref().map(iso).unwrap_or_default(),
+        "vipExpireDate": vip_expire_date,
         "authed": true,
         "status": 0,
         "thirdType": 0,
@@ -607,7 +622,7 @@ pub fn format_user_simple(user: &User) -> Value {
         "birthday": 0,
         "createTime": create_time,
         "contributedCount": 0,
-        "expireDay": 0,
+        "expireDay": FREE_VIP_DAYS,
         "lastLoginDeviceId": 0,
         "lastUpdateFaceTime": 0,
         "lastUpdateNickNameTime": 0,

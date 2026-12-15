@@ -125,8 +125,7 @@ test('Pomelo VIP queries return only the authenticated caller’s APK-shaped VIP
       await once(server, 'listening');
     }
 
-    const expiry = new Date(Date.now() + 49 * 60 * 60 * 1000);
-    const activeVip = await makeUser('active', 3, expiry);
+    const activeVip = await makeUser('active', 3, new Date(Date.now() + 49 * 60 * 60 * 1000));
     const expiredVip = await makeUser('expired', 2, new Date(Date.now() - 60_000));
     const otherUser = await makeUser('other', 9, new Date(Date.now() + 30 * 86_400_000));
     const activeSession = await makeSession(activeVip);
@@ -135,40 +134,39 @@ test('Pomelo VIP queries return only the authenticated caller’s APK-shaped VIP
     const expiredSocket = await connect(expiredSession);
     const anonymousSocket = await connect();
 
-    await t.test('getUserVipInfo returns the active caller’s scalar VIP DTO', async () => {
+    await t.test('getUserVipInfo grants every caller free active VIP', async () => {
       const result = await request(activeSocket, requestId++, 'relation.relationHandler.getUserVipInfo', {
         userId: legacyUserIdForUser(activeVip)
       });
 
       assert.equal(result.code, 200);
       assert.deepEqual(Object.keys(result.data).sort(), ['expireDay', 'vipExpireDate', 'vipIsExpire', 'vipLevel'].sort());
-      assert.equal(result.data.vipLevel, 3);
-      assert.equal(result.data.vipExpireDate, expiry.toISOString().slice(0, 16).replace('T', ' '));
+      assert.equal(result.data.vipLevel, 4);
+      assert.match(result.data.vipExpireDate, /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/);
       assert.equal(result.data.vipIsExpire, false);
-      assert.equal(result.data.expireDay, 3);
+      assert.equal(result.data.expireDay, 36500);
     });
 
-    await t.test('getUserAllVipInfo returns the caller’s list-shaped VIP DTO', async () => {
+    await t.test('getUserAllVipInfo returns the caller’s free active VIP list DTO', async () => {
       const result = await request(activeSocket, requestId++, 'relation.relationHandler.getUserAllVipInfo', {
         userId: legacyUserIdForUser(activeVip)
       });
 
       assert.equal(result.code, 200);
       assert.equal(result.data.length, 1);
-      assert.deepEqual(result.data[0], {
-        vipExpireDate: expiry.toISOString().slice(0, 16).replace('T', ' '),
-        vipIsExpire: false,
-        vipLevel: 3
-      });
+      assert.equal(result.data[0].vipIsExpire, false);
+      assert.equal(result.data[0].vipLevel, 4);
+      assert.match(result.data[0].vipExpireDate, /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/);
     });
 
-    await t.test('expired VIP is reported as expired and cannot be queried through another user ID', async () => {
+    await t.test('expired database VIP is still free active, and another user ID is still rejected', async () => {
       const expired = await request(expiredSocket, requestId++, 'relation.relationHandler.getUserVipInfo', {
         userId: legacyUserIdForUser(expiredVip)
       });
       assert.equal(expired.code, 200);
-      assert.equal(expired.data.vipIsExpire, true);
-      assert.equal(expired.data.expireDay, 0);
+      assert.equal(expired.data.vipIsExpire, false);
+      assert.equal(expired.data.vipLevel, 4);
+      assert.equal(expired.data.expireDay, 36500);
 
       const mismatch = await request(activeSocket, requestId++, 'relation.relationHandler.getUserVipInfo', {
         userId: legacyUserIdForUser(otherUser)

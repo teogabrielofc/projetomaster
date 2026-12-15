@@ -44,6 +44,11 @@ Master** (Minecraft Pocket Edition 0.15.x/1.x). A arquitetura é **P2P**:
 7. **Evidência antes de afirmar conclusão**: testes HTTP/sintéticos não provam
    jogo real. Só declare validado o que foi observado em runtime; registre
    claramente o que ficou pendente.
+8. **Tudo gratuito para o jogador**: o servidor de produção concede VIP Master
+   ativo, saldo livre (`FREE_BALANCE`) e todos os minigames desbloqueados
+   (`miniGamePrivilege`). Compras via `/pay/consume` são gratuitas e não debitam
+   saldo. Isso é decisão explícita do mantenedor; não reintroduza paywalls sem
+   pedido dele.
 
 ## Estrutura do repositório
 

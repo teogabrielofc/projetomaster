@@ -201,7 +201,7 @@ pub async fn purchase_vip(State(state): State<AppState>, headers: HeaderMap, Par
     let expiration = db::purchase_vip_package(&state.pool, &auth.user.id, &js_string(package_id)).await?;
     Ok(json_response(200, success_response(json!({
         "success": true,
-        "vip_level": 1,
+        "vip_level": FREE_VIP_LEVEL,
         "expire_date": iso(&expiration)
     }))))
 }

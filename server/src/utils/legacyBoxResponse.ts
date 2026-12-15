@@ -24,8 +24,14 @@ export const legacyUserIdFromValue = (value: any): number => {
 export const legacyUserIdForUser = (user: any): number =>
   stableLegacyUserId(String(user?.uid || user?.id || user?.nickname || 'googleUser'));
 
+export const FREE_VIP_LEVEL = 4;
+export const FREE_VIP_DAYS = 36500;
+export const FREE_BALANCE = 999999999;
+
+export const freeVipExpireDate = (): string =>
+  new Date(Date.now() + FREE_VIP_DAYS * 86400000).toISOString().slice(0, 16).replace('T', ' ');
+
 export const formatUserSimple = (user: any): UserSimple => {
-  const vipLevel = Number(user.vip_level) || 0;
   const sex = Number(user.sex) || 0;
   const nickname = user.nickname || 'googleUser';
 
@@ -47,10 +53,10 @@ export const formatUserSimple = (user: any): UserSimple => {
     facebookId: '',
     twitterName: '',
     twitterId: '',
-    vipIsExpire: true,
-    vipLevel,
+    vipIsExpire: false,
+    vipLevel: FREE_VIP_LEVEL,
     vipType: 1,
-    vipExpireDate: user.vip_expire_date ? user.vip_expire_date.toISOString() : '',
+    vipExpireDate: freeVipExpireDate(),
     authed: true,
     status: 0,
     thirdType: 0,
@@ -58,7 +64,7 @@ export const formatUserSimple = (user: any): UserSimple => {
     birthday: 0,
     createTime: user.created_at ? Math.floor(user.created_at.getTime() / 1000) : 0,
     contributedCount: 0,
-    expireDay: 0,
+    expireDay: FREE_VIP_DAYS,
     lastLoginDeviceId: 0,
     lastUpdateFaceTime: 0,
     lastUpdateNickNameTime: 0,

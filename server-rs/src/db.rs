@@ -865,36 +865,13 @@ pub async fn get_vip_packages(pool: &PgPool) -> AppResult<Vec<VipPackage>> {
     Ok(sqlx::query_as("SELECT * FROM vip_packages").fetch_all(pool).await?)
 }
 
-pub async fn get_balance(pool: &PgPool, user_id: &str) -> AppResult<(f64, f64, String)> {
-    let row: Option<UserBalance> = sqlx::query_as("SELECT * FROM user_balances WHERE user_id = $1")
-        .bind(user_id).fetch_optional(pool).await?;
-    Ok(match row {
-        Some(b) => (b.balance, b.coupon_balance, b.currency),
-        None => (0.0, 0.0, "USD".into()),
-    })
+pub async fn get_balance(_pool: &PgPool, _user_id: &str) -> AppResult<(f64, f64, String)> {
+    Ok((FREE_BALANCE, FREE_BALANCE, "USD".into()))
 }
 
-async fn consume_balance(pool: &PgPool, user_id: &str, count: i64, coupon: bool) -> AppResult<f64> {
+async fn consume_balance(_pool: &PgPool, _user_id: &str, count: i64, _coupon: bool) -> AppResult<f64> {
     if count <= 0 { return Err(AppError::bad_request("Count must be a positive integer")); }
-    let col = if coupon { "coupon_balance" } else { "balance" };
-    let mut tx = pool.begin().await?;
-    let sql = format!("UPDATE user_balances SET {} = {} - $2 WHERE user_id = $1 AND {} >= $2", col, col, col);
-    let debit = sqlx::query(&sql).bind(user_id).bind(count as f64).execute(&mut *tx).await?;
-    if debit.rows_affected() != 1 {
-        let exists: Option<(String,)> = sqlx::query_as("SELECT id FROM user_balances WHERE user_id = $1")
-            .bind(user_id).fetch_optional(&mut *tx).await?;
-        if exists.is_none() { return Err(AppError::not_found("Balance not found")); }
-        return Err(if coupon {
-            AppError::new("Insufficient coupon balance", 400, 402)
-        } else {
-            AppError::new("Insufficient balance", 400, 411)
-        });
-    }
-    let select_sql = format!("SELECT {} FROM user_balances WHERE user_id = $1", col);
-    let row: Option<(f64,)> = sqlx::query_as(&select_sql).bind(user_id).fetch_optional(&mut *tx).await?;
-    let Some((balance,)) = row else { return Err(AppError::not_found("Balance not found")); };
-    tx.commit().await?;
-    Ok(balance)
+    Ok(FREE_BALANCE)
 }
 
 pub async fn consume_item(pool: &PgPool, user_id: &str, count: i64) -> AppResult<f64> {
@@ -919,19 +896,29 @@ pub async fn generate_order(
         let key = first_str_value(&[item.props_id.clone(), Some(item.id.clone()), Some(item.name.clone()), Some("package".into())]);
         stable_legacy_payment_id(&key) == legacy_props_id
     }).collect();
-    if matches.is_empty() { return Err(AppError::not_found("Package not found")); }
     if matches.len() > 1 { return Err(AppError::new("Package ID is ambiguous", 409, 409)); }
-    let package = &matches[0];
-    if !package.price.is_finite() || package.price <= 0.0 {
-        return Err(AppError::bad_request("Package price must be greater than zero"));
-    }
+    // Unknown legacy product IDs still get a free zero-priced order so every
+    // minigame/VIP unlock flow can complete without a catalog entry.
+    let (price, props_id, package_id) = match matches.first() {
+        Some(package) => {
+            if !package.price.is_finite() {
+                return Err(AppError::bad_request("Package price must be finite"));
+            }
+            (
+                package.price,
+                package.props_id.clone().filter(|s| !s.is_empty()),
+                Some(package.id.clone()),
+            )
+        }
+        None => (0.0, Some(legacy_props_id.to_string()), None),
+    };
     let order_id = generate_order_id();
     let order: Order = sqlx::query_as(
         "INSERT INTO orders (id, order_id, user_id, type, price, props_id, count, package_id, currency, status) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,'pending') RETURNING *"
     )
-    .bind(new_uuid()).bind(&order_id).bind(user_id).bind(order_type).bind(package.price)
-    .bind(package.props_id.clone().filter(|s| !s.is_empty()))
-    .bind(props_count).bind(&package.id).bind(currency)
+    .bind(new_uuid()).bind(&order_id).bind(user_id).bind(order_type).bind(price)
+    .bind(props_id)
+    .bind(props_count).bind(package_id).bind(currency)
     .fetch_one(pool).await?;
     Ok(order)
 }
@@ -968,49 +955,35 @@ pub async fn process_payment(pool: &PgPool, user_id: &str, order_id: &str) -> Ap
     let Some(order) = order else { return Err(AppError::not_found("Order not found")); };
     if order.user_id != user_id { return Err(AppError::forbidden("Order does not belong to user")); }
     if order.status != "pending" { return Err(AppError::bad_request("Order already processed")); }
-    if !order.price.is_finite() || order.price <= 0.0 {
-        return Err(AppError::bad_request("Order price must be greater than zero"));
-    }
     let mut tx = pool.begin().await?;
     let claimed = sqlx::query("UPDATE orders SET status = 'completed' WHERE order_id = $1 AND user_id = $2 AND status = 'pending'")
         .bind(order_id).bind(user_id).execute(&mut *tx).await?;
     if claimed.rows_affected() != 1 { return Err(AppError::bad_request("Order already processed")); }
-    let debit = sqlx::query("UPDATE user_balances SET balance = balance - $2 WHERE user_id = $1 AND balance >= $2")
-        .bind(user_id).bind(order.price).execute(&mut *tx).await?;
-    if debit.rows_affected() != 1 {
-        sqlx::query("UPDATE orders SET status = 'failed' WHERE order_id = $1")
-            .bind(order_id).execute(&mut *tx).await?;
-        tx.commit().await?;
-        return Err(AppError::bad_request("Insufficient balance"));
-    }
-    let balance: Option<(f64,)> = sqlx::query_as("SELECT balance FROM user_balances WHERE user_id = $1")
-        .bind(user_id).fetch_optional(&mut *tx).await?;
-    let Some((balance,)) = balance else { return Err(AppError::not_found("Balance not found")); };
     tx.commit().await?;
-    Ok(balance)
+    Ok(FREE_BALANCE)
 }
 
 pub async fn purchase_vip_package(pool: &PgPool, user_id: &str, package_id: &str) -> AppResult<NaiveDateTime> {
     let pkg: Option<VipPackage> = sqlx::query_as("SELECT * FROM vip_packages WHERE id = $1")
         .bind(package_id).fetch_optional(pool).await?;
-    let Some(pkg) = pkg else { return Err(AppError::not_found("VIP package not found")); };
-    if !pkg.price.is_finite() || pkg.price <= 0.0 {
-        return Err(AppError::bad_request("VIP package price must be greater than zero"));
-    }
+    let pkg = match pkg {
+        Some(pkg) => Some(pkg),
+        None => match package_id.parse::<i64>() {
+            Ok(legacy_id) => get_vip_packages(pool).await?.into_iter().find(|item| {
+                let key = first_str_value(&[Some(item.id.clone()), Some(item.name.clone()), Some("vip-package".into())]);
+                stable_legacy_payment_id(&key) == legacy_id
+            }),
+            Err(_) => None,
+        },
+    };
+    let Some(_pkg) = pkg else { return Err(AppError::not_found("VIP package not found")); };
     let mut tx = pool.begin().await?;
-    let debit = sqlx::query("UPDATE user_balances SET balance = balance - $2 WHERE user_id = $1 AND balance >= $2")
-        .bind(user_id).bind(pkg.price).execute(&mut *tx).await?;
-    if debit.rows_affected() != 1 { return Err(AppError::bad_request("Insufficient balance")); }
     let user: Option<User> = sqlx::query_as("SELECT * FROM users WHERE id = $1")
         .bind(user_id).fetch_optional(&mut *tx).await?;
-    let Some(user) = user else { return Err(AppError::not_found("User not found")); };
-    let base = match user.vip_expire_date {
-        Some(d) if d > now() => d,
-        _ => now(),
-    };
-    let expiration = base + ChronoDuration::days(pkg.duration as i64);
-    sqlx::query("UPDATE users SET vip_level = 1, vip_expire_date = $2 WHERE id = $1")
-        .bind(user_id).bind(expiration).execute(&mut *tx).await?;
+    let Some(_user) = user else { return Err(AppError::not_found("User not found")); };
+    let expiration = now() + ChronoDuration::days(FREE_VIP_DAYS);
+    sqlx::query("UPDATE users SET vip_level = $2, vip_expire_date = $3 WHERE id = $1")
+        .bind(user_id).bind(FREE_VIP_LEVEL).bind(expiration).execute(&mut *tx).await?;
     tx.commit().await?;
     Ok(expiration)
 }

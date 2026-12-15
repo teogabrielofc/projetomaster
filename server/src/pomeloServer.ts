@@ -143,26 +143,45 @@ const text = (...values: any[]): string => {
   return '';
 };
 
-const legacyVipInfoForUser = (user: any) => {
-  const vipLevel = Number.isSafeInteger(user?.vip_level) && user.vip_level > 0
-    ? user.vip_level
-    : 0;
-  const expiration = user?.vip_expire_date instanceof Date
-    ? user.vip_expire_date
-    : undefined;
-  const expirationTime = expiration?.getTime() ?? Number.NaN;
-  const vipExpireDate = Number.isFinite(expirationTime)
-    ? expiration!.toISOString().slice(0, 16).replace('T', ' ')
-    : '';
-  const now = Date.now();
-  const vipIsExpire = vipLevel === 0 || !Number.isFinite(expirationTime) || expirationTime <= now;
+const FREE_VIP_LEVEL = 4;
+const FREE_VIP_DAYS = 36500;
+
+const legacyVipInfoForUser = (_user: any) => {
+  const vipExpireDate = new Date(Date.now() + FREE_VIP_DAYS * 86400000)
+    .toISOString()
+    .slice(0, 16)
+    .replace('T', ' ');
 
   return {
-    expireDay: vipIsExpire ? 0 : Math.ceil((expirationTime - now) / 86_400_000),
+    expireDay: FREE_VIP_DAYS,
     vipExpireDate,
-    vipIsExpire,
-    vipLevel
+    vipIsExpire: false,
+    vipLevel: FREE_VIP_LEVEL
   };
+};
+
+const requestedMiniGameModes = (payload: any): number[] => {
+  const modes: number[] = [];
+  const addMode = (value: any) => {
+    if (typeof value === 'number' && Number.isSafeInteger(value) && value > 0 && !modes.includes(value)) {
+      modes.push(value);
+    }
+  };
+  const addRaw = (value: any) => {
+    if (typeof value === 'string') {
+      for (const part of value.split(',')) {
+        const parsed = Number(part.trim());
+        if (Number.isSafeInteger(parsed) && parsed > 0) addMode(parsed);
+      }
+    } else if (Array.isArray(value)) {
+      for (const item of value) addRaw(item);
+    } else {
+      addMode(value);
+    }
+  };
+
+  addRaw(payload?.gameMode);
+  return modes.length > 0 ? modes : [9, 10, 11, 12, 13];
 };
 
 const parseLegacyCreatorIds = (value: unknown): number[] => {
@@ -584,9 +603,20 @@ const handleRoute = async (socket: PomeloSocket, route: string, payload: JsonObj
       return responseOk({ data: [] });
 
     case 'lobby.lobbyHandler.miniGamePrivilege':
-      // No mini-game privilege catalog or entitlement source is provisioned.
-      // An empty DTO is the neutral state consumed by the APK; do not grant benefits.
-      return responseOk({ data: [] });
+      return responseOk({
+        data: requestedMiniGameModes(payload).map((mode) => ({
+          // The APK parses this id with Integer.valueOf(); keep it numeric.
+          id: String(mode),
+          gameMode: mode,
+          privilege: true,
+          price: 0,
+          discount: 0,
+          googleId: '',
+          googleName: '',
+          googlePrice: '0',
+          googleStatus: ''
+        }))
+      });
 
     case 'lobby.miniGameHandler.gameSkills':
       // Skill scores are not persisted by this server; the APK accepts an empty list.

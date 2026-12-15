@@ -26,6 +26,9 @@ carteira/loja, comentários e sinalização Pomelo).
   listagem de salas, Pomelo, criação de sala e **host real do Minecraft 1.1.5.1**
   validado em celular ARM com Android 14. Inclui correções de compatibilidade
   para Android 14 e para o runtime nativo do Minecraft 1.1.5.1.
+- **Modo gratuito**: o servidor Rust concede **VIP Master** ativo, saldo livre
+  (`FREE_BALANCE`) e todos os minigames desbloqueados (`miniGamePrivilege`);
+  compras via `/pay/consume` são gratuitas e não debitam saldo.
 - **Servidor Node/TypeScript** (`server/`): mantido como referência de contrato
   e suíte de testes de integração. Não é a imagem de produção.
 - **Pendências conhecidas**:

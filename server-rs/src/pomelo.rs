@@ -3,7 +3,6 @@ use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::Arc;
 use std::time::Duration;
 
-use chrono::Utc;
 use serde_json::{json, Map, Value};
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::net::{TcpListener, TcpStream};
@@ -207,26 +206,71 @@ fn pick_nullish<'a>(map: &'a Map<String, Value>, keys: &[&str]) -> Option<&'a Va
     None
 }
 
-fn legacy_vip_info(user: &User) -> Value {
-    let vip_level = if user.vip_level > 0 { user.vip_level as i64 } else { 0 };
-    let expiration_time = user.vip_expire_date.map(|d| d.and_utc().timestamp_millis() as f64);
-    let vip_expire_date = match user.vip_expire_date {
-        Some(d) => format_vip_expire_date(&d),
-        None => String::new(),
-    };
-    let now = Utc::now().timestamp_millis() as f64;
-    let vip_is_expire = vip_level == 0 || expiration_time.map(|t| t <= now).unwrap_or(true);
-    let expire_day = if vip_is_expire {
-        0
-    } else {
-        ((expiration_time.unwrap() - now) / 86_400_000.0).ceil() as i64
-    };
+fn legacy_vip_info(_user: &User) -> Value {
     json!({
-        "expireDay": expire_day,
-        "vipExpireDate": vip_expire_date,
-        "vipIsExpire": vip_is_expire,
-        "vipLevel": vip_level
+        "expireDay": FREE_VIP_DAYS,
+        "vipExpireDate": free_vip_expire_date(),
+        "vipIsExpire": false,
+        "vipLevel": FREE_VIP_LEVEL
     })
+}
+
+fn push_mini_game_mode(modes: &mut Vec<i64>, raw: &str) {
+    for part in raw.split(',') {
+        if let Ok(mode) = part.trim().parse::<i64>() {
+            if mode > 0 && !modes.contains(&mode) {
+                modes.push(mode);
+            }
+        }
+    }
+}
+
+fn requested_mini_game_modes(payload: &Map<String, Value>) -> Vec<i64> {
+    let mut modes = Vec::new();
+    match payload.get("gameMode") {
+        Some(Value::String(s)) => push_mini_game_mode(&mut modes, s),
+        Some(Value::Number(n)) => {
+            if let Some(mode) = n.as_i64() {
+                if mode > 0 { modes.push(mode); }
+            }
+        }
+        Some(Value::Array(items)) => {
+            for item in items {
+                match item {
+                    Value::String(s) => push_mini_game_mode(&mut modes, s),
+                    Value::Number(n) => {
+                        if let Some(mode) = n.as_i64() {
+                            if mode > 0 && !modes.contains(&mode) { modes.push(mode); }
+                        }
+                    }
+                    _ => {}
+                }
+            }
+        }
+        _ => {}
+    }
+    if modes.is_empty() {
+        modes = vec![9, 10, 11, 12, 13];
+    }
+    modes
+}
+
+fn mini_game_privilege_data(payload: &Map<String, Value>) -> Vec<Value> {
+    requested_mini_game_modes(payload)
+        .into_iter()
+        .map(|mode| json!({
+            // The APK parses this id with Integer.valueOf/getId(); keep it numeric.
+            "id": mode.to_string(),
+            "gameMode": mode,
+            "privilege": true,
+            "price": 0,
+            "discount": 0,
+            "googleId": "",
+            "googleName": "",
+            "googlePrice": "0",
+            "googleStatus": ""
+        }))
+        .collect()
 }
 
 struct ConnState {
@@ -628,9 +672,11 @@ async fn handle_route(conn: &mut ConnState, route: &str, payload: &Map<String, V
         "lobby.lobbyHandler.marketItemList" => {
             Ok(ok_obj(vec![("marketItemList", chest_list())]))
         }
+        "lobby.lobbyHandler.miniGamePrivilege" => {
+            Ok(ok_obj(vec![("data", Value::Array(mini_game_privilege_data(payload)))]))
+        }
         "lobby.lobbyHandler.market4DSkinList"
         | "lobby.lobbyHandler.packageInsideGameList"
-        | "lobby.lobbyHandler.miniGamePrivilege"
         | "lobby.miniGameHandler.gameSkills" => {
             Ok(ok_obj(vec![("data", json!([]))]))
         }

@@ -122,8 +122,8 @@ test('Retrofit logout sends the captured session credential and the cookie jar d
 
   assert.match(api, /\.method public abstract logout\(Ljava\/lang\/String;\)Lc\/c;[\s\S]*?retrofit2\/http\/Header;[\s\S]*?value = "mcboxkey"[\s\S]*?value = "\/api\/m\/mc\/v4\/user\/logout"/);
   assert.match(wrapper, /\.method public static logout\(\)Lc\/c;[\s\S]*?mcboxkey[\s\S]*?r;->logout\(Ljava\/lang\/String;\)Lc\/c;/);
-  assert.match(wrapper, /\.method public static loginLocal\([\s\S]*?http:\/\/192\.168\.18\.150:3000\//);
-  assert.match(wrapper, /\.method public static logout\(\)Lc\/c;[\s\S]*?http:\/\/192\.168\.18\.150:3000\//);
+  assert.match(wrapper, /\.method public static loginLocal\([\s\S]*?__PROJETO_MASTER_SERVER_URL__\//);
+  assert.match(wrapper, /\.method public static logout\(\)Lc\/c;[\s\S]*?__PROJETO_MASTER_SERVER_URL__\//);
   assert.match(wrapper, /\.method public static clearSessionCookies\(\)V[\s\S]*?user_cookie[\s\S]*?\.end method/);
   assert.match(wrapper, /\.method public static clearSessionCookies\(\)V[\s\S]*?Map;->clear\(\)V[\s\S]*?SharedPreferences\$Editor;->clear\(\)/);
   assert.match(cookieJar, /Cookie;->expiresAt\(\)J/);

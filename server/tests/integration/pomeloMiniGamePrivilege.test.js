@@ -75,20 +75,44 @@ function request(socket, id, route, payload) {
   });
 }
 
-test('Pomelo miniGamePrivilege returns the empty privilege DTO and lets the APK finish startup', async () => {
+test('Pomelo miniGamePrivilege returns every minigame unlocked for free', async () => {
   const socket = await connect();
 
   try {
     const response = await request(socket, 1, routeName, {
       userId: 12345,
-      gameMode: 'survival'
+      gameMode: '9,10,11,12,13'
     });
 
-    assert.deepEqual(response, {
-      code: 200,
-      desc: 'success',
-      data: []
+    assert.equal(response.code, 200);
+    assert.equal(response.desc, 'success');
+    assert.equal(response.data.length, 5);
+    assert.deepEqual(response.data.map(item => item.gameMode), [9, 10, 11, 12, 13]);
+    for (const item of response.data) {
+      assert.match(item.id, /^\d+$/);
+      assert.equal(item.privilege, true);
+      assert.equal(item.price, 0);
+      assert.equal(item.discount, 0);
+    }
+  } finally {
+    socket.destroy();
+  }
+});
+
+test('Pomelo miniGamePrivilege answers a single requested gameMode with that mode unlocked', async () => {
+  const socket = await connect();
+
+  try {
+    const response = await request(socket, 1, routeName, {
+      userId: 12345,
+      gameMode: '10'
     });
+
+    assert.equal(response.code, 200);
+    assert.equal(response.data.length, 1);
+    assert.equal(response.data[0].id, '10');
+    assert.equal(response.data[0].gameMode, 10);
+    assert.equal(response.data[0].privilege, true);
   } finally {
     socket.destroy();
   }

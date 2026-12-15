@@ -83,8 +83,11 @@ fn user_simple_and_box_response_match_legacy_fields() {
     let simple = format_user_simple(&user);
     assert_eq!(simple["yyuid"], "local_abc");
     assert_eq!(simple["onlineNickName"], "Teo");
-    assert_eq!(simple["vipIsExpire"], true);
+    assert_eq!(simple["vipIsExpire"], false);
+    assert_eq!(simple["vipLevel"], FREE_VIP_LEVEL);
     assert_eq!(simple["vipType"], 1);
+    assert_eq!(simple["expireDay"], FREE_VIP_DAYS);
+    assert!(simple["vipExpireDate"].as_str().map(|s| !s.is_empty()).unwrap_or(false));
     let id = simple["userId"].as_i64().unwrap();
     assert!(id > 0 && id < 1_000_000_000);
     assert_eq!(format_user_simple(&user)["userId"], id);
