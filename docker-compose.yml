@@ -1,0 +1,54 @@
+services:
+  server:
+    build:
+      context: ./server-rs
+    image: projeto-master-server-rust:latest
+    container_name: projeto-master-server
+    ports:
+      - "${PORT:-3000}:3000"
+      - "${POMELO_PORT:-3010}:3010"
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      GAME_SERVER_HOST: ${GAME_SERVER_HOST:-127.0.0.1}
+      GAME_SERVER_PORT: ${GAME_SERVER_PORT:-3010}
+      GAME_ROOM_HOST: ${GAME_ROOM_HOST:-}
+      GAME_POMELO_PORT: ${POMELO_PORT:-3010}
+      DATABASE_URL: postgresql://multiplayer:multiplayer_pass@db:5432/multiplayer_master
+      JWT_SECRET: ${JWT_SECRET:-change-this-secret}
+      ROOM_AUTH_TOKEN_SECRET: ${ROOM_AUTH_TOKEN_SECRET:-}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_IDS: ${GOOGLE_CLIENT_IDS:-}
+      RONGCLOUD_APP_KEY: ${RONGCLOUD_APP_KEY:-}
+      RONGCLOUD_APP_SECRET: ${RONGCLOUD_APP_SECRET:-}
+      JPUSH_APP_KEY: ${JPUSH_APP_KEY:-}
+      JPUSH_MASTER_SECRET: ${JPUSH_MASTER_SECRET:-}
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:3000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  db:
+    image: postgres:15-alpine
+    container_name: projeto-master-db
+    environment:
+      POSTGRES_USER: multiplayer
+      POSTGRES_PASSWORD: multiplayer_pass
+      POSTGRES_DB: multiplayer_master
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U multiplayer -d multiplayer_master"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres-data:

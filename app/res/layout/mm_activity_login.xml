@@ -19,5 +19,6 @@
             <ImageView android:id="@id/mm_login_google_img" android:background="@drawable/mm_login_google_icon" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="15.0dip" android:layout_centerVertical="true" />
             <TextView android:textSize="15.0sp" android:textColor="@color/mm_login_google_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="16.0dip" android:text="@string/mm_login_google" android:layout_toRightOf="@id/mm_login_google_img" android:layout_centerVertical="true" />
         </com.master.framework.view.RippleView>
+        <Button android:layout_width="220.0dip" android:layout_height="48.0dip" android:layout_marginTop="16.0dip" android:layout_below="@id/mm_login_google_rl" android:layout_centerHorizontal="true" android:text="Entrar sem Google" android:onClick="loginLocal" />
     </RelativeLayout>
 </LinearLayout>

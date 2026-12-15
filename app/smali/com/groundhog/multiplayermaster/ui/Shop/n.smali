@@ -1139,7 +1139,7 @@
 
     invoke-virtual {v0}, Ljava/util/ArrayList;->clear()V
 
-    const-string v0, "http://mcpay.api.mcpemaster.com"
+    const-string v0, "__PROJETO_MASTER_SERVER_URL__"
 
     invoke-static {v0}, Lcom/groundhog/multiplayermaster/ui/Shop/n;->a(Ljava/lang/String;)Lc/c;
 

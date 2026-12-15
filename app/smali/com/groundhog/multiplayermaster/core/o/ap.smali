@@ -1342,23 +1342,7 @@
 .end method
 
 .method public static a(Landroid/app/Activity;)V
-    .locals 4
-
-    invoke-static {}, Lcom/yy/hiidostatis/api/HiidoSDK;->instance()Lcom/yy/hiidostatis/api/HiidoSDK;
-
-    move-result-object v0
-
-    invoke-static {}, Lcom/groundhog/multiplayermaster/core/n/h;->a()Lcom/groundhog/multiplayermaster/core/n/h;
-
-    move-result-object v1
-
-    invoke-virtual {v1}, Lcom/groundhog/multiplayermaster/core/n/h;->g()J
-
-    move-result-wide v2
-
-    invoke-virtual {v0, v2, v3, p0}, Lcom/yy/hiidostatis/api/HiidoSDK;->onResume(JLandroid/app/Activity;)V
-
-    invoke-static {p0}, Lcom/umeng/analytics/MobclickAgent;->onResume(Landroid/content/Context;)V
+    .locals 0
 
     return-void
 .end method
@@ -1366,9 +1350,7 @@
 .method public static a(Landroid/app/Application;)V
     .locals 0
 
-    invoke-static {}, Lcom/groundhog/multiplayermaster/core/o/ap;->c()V
-
-    invoke-static {p0}, Lcom/groundhog/multiplayermaster/core/o/ap;->b(Landroid/app/Application;)V
+    nop
 
     return-void
 .end method
@@ -3176,41 +3158,8 @@
 .end method
 
 .method public static b()V
-    .locals 4
+    .locals 0
 
-    invoke-static {}, Lcom/groundhog/multiplayermaster/core/n/h;->a()Lcom/groundhog/multiplayermaster/core/n/h;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Lcom/groundhog/multiplayermaster/core/n/h;->h()Z
-
-    move-result v0
-
-    if-eqz v0, :cond_0
-
-    invoke-static {}, Lcom/yy/hiidostatis/api/HiidoSDK;->instance()Lcom/yy/hiidostatis/api/HiidoSDK;
-
-    move-result-object v0
-
-    invoke-static {}, Lcom/groundhog/multiplayermaster/core/n/h;->a()Lcom/groundhog/multiplayermaster/core/n/h;
-
-    move-result-object v1
-
-    invoke-virtual {v1}, Lcom/groundhog/multiplayermaster/core/n/h;->g()J
-
-    move-result-wide v2
-
-    invoke-virtual {v0, v2, v3}, Lcom/yy/hiidostatis/api/HiidoSDK;->reportLogin(J)V
-
-    invoke-static {}, Lcom/groundhog/multiplayermaster/mainexport/a;->a()Landroid/app/Application;
-
-    move-result-object v0
-
-    const-string v1, "logined_player"
-
-    invoke-static {v0, v1}, Lcom/umeng/analytics/MobclickAgent;->onEvent(Landroid/content/Context;Ljava/lang/String;)V
-
-    :cond_0
     return-void
 .end method
 
@@ -3225,17 +3174,7 @@
 .end method
 
 .method public static b(Landroid/app/Activity;)V
-    .locals 2
-
-    invoke-static {}, Lcom/yy/hiidostatis/api/HiidoSDK;->instance()Lcom/yy/hiidostatis/api/HiidoSDK;
-
-    move-result-object v0
-
-    sget-object v1, Lcom/yy/hiidostatis/api/HiidoSDK$PageActionReportOption;->REPORT_ON_FUTURE_RESUME:Lcom/yy/hiidostatis/api/HiidoSDK$PageActionReportOption;
-
-    invoke-virtual {v0, p0, v1}, Lcom/yy/hiidostatis/api/HiidoSDK;->onPause(Landroid/app/Activity;Lcom/yy/hiidostatis/api/HiidoSDK$PageActionReportOption;)V
-
-    invoke-static {p0}, Lcom/umeng/analytics/MobclickAgent;->onPause(Landroid/content/Context;)V
+    .locals 0
 
     return-void
 .end method

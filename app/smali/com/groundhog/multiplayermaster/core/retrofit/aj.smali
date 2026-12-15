@@ -17,13 +17,13 @@
         }
     .end annotation
 
-    const-string v0, "http://mcuser.api.mcpemaster.com"
+    const-string v0, "__PROJETO_MASTER_SERVER_URL__"
 
     invoke-static {v0, p0, p1, p2}, Lcom/groundhog/multiplayermaster/core/retrofit/aj;->a(Ljava/lang/String;JLjava/lang/String;)Lc/c;
 
     move-result-object v0
 
-    const-string v1, "http://mcuser.api.mcpemaster.com"
+    const-string v1, "__PROJETO_MASTER_SERVER_URL__"
 
     invoke-static {v1, p0, p1, p2}, Lcom/groundhog/multiplayermaster/core/retrofit/aj;->a(Ljava/lang/String;JLjava/lang/String;)Lc/c;
 
@@ -33,7 +33,7 @@
 
     move-result-object v0
 
-    const-string v1, "http://mcuser.api.mcpemaster.com"
+    const-string v1, "__PROJETO_MASTER_SERVER_URL__"
 
     invoke-static {v1, p0, p1, p2}, Lcom/groundhog/multiplayermaster/core/retrofit/aj;->a(Ljava/lang/String;JLjava/lang/String;)Lc/c;
 
@@ -43,7 +43,7 @@
 
     move-result-object v0
 
-    const-string v1, "http://mcuser.api.mcpemaster.com"
+    const-string v1, "__PROJETO_MASTER_SERVER_URL__"
 
     invoke-static {v1, p0, p1, p2}, Lcom/groundhog/multiplayermaster/core/retrofit/aj;->a(Ljava/lang/String;JLjava/lang/String;)Lc/c;
 
@@ -172,13 +172,13 @@
         }
     .end annotation
 
-    const-string v0, "http://mcuser.api.mcpemaster.com"
+    const-string v0, "__PROJETO_MASTER_SERVER_URL__"
 
     invoke-static {v0, p0, p1, p2}, Lcom/groundhog/multiplayermaster/core/retrofit/aj;->a(Ljava/lang/String;J[B)Lc/c;
 
     move-result-object v0
 
-    const-string v1, "http://mcuser.api.mcpemaster.com"
+    const-string v1, "__PROJETO_MASTER_SERVER_URL__"
 
     invoke-static {v1, p0, p1, p2}, Lcom/groundhog/multiplayermaster/core/retrofit/aj;->a(Ljava/lang/String;J[B)Lc/c;
 

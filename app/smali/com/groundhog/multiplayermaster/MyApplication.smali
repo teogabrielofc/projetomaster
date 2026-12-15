@@ -103,7 +103,7 @@
 .method static synthetic a(Lcom/groundhog/multiplayermaster/MyApplication;Ljava/lang/String;)V
     .locals 0
 
-    invoke-static {p0}, Lcom/groundhog/multiplayermaster/utils/b;->a(Landroid/content/Context;)V
+    nop
 
     return-void
 .end method
@@ -1287,19 +1287,19 @@
     iput-boolean v3, p0, Lcom/groundhog/multiplayermaster/MyApplication;->c:Z
 
     :cond_2
-    invoke-direct {p0}, Lcom/groundhog/multiplayermaster/MyApplication;->e()V
+    nop
 
-    invoke-static {p0}, Lio/rong/imkit/RongIM;->init(Landroid/content/Context;)V
+    nop
 
     invoke-static {}, Lcom/groundhog/multiplayermaster/utils/d/c;->a()Lcom/groundhog/multiplayermaster/utils/d/c;
 
     move-result-object v1
 
-    invoke-static {v1}, Lio/rong/imkit/RongIM;->registerMessageTemplate(Lio/rong/imkit/widget/provider/IContainerItemProvider$MessageProvider;)V
+    nop
 
-    invoke-direct {p0}, Lcom/groundhog/multiplayermaster/MyApplication;->c()V
+    nop
 
-    invoke-direct {p0}, Lcom/groundhog/multiplayermaster/MyApplication;->d()V
+    nop
 
     invoke-static {p0}, Lcom/groundhog/multiplayermaster/core/o/ap;->a(Landroid/app/Application;)V
 
@@ -1313,7 +1313,7 @@
 
     invoke-direct {p0}, Lcom/groundhog/multiplayermaster/MyApplication;->j()V
 
-    invoke-direct {p0}, Lcom/groundhog/multiplayermaster/MyApplication;->b()V
+    nop
 
     invoke-static {}, Lcom/groundhog/multiplayermaster/utils/d/d;->a()V
 

@@ -1,0 +1,274 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id              String        @id @default(uuid())
+  uid             String        @unique
+  nickname        String?
+  avatar_url      String?
+  sex             Int?
+  email           String?
+  device_info     String?
+  vip_level       Int           @default(0)
+  vip_expire_date DateTime?
+  created_at      DateTime      @default(now())
+
+  sessions        UserSession[]
+  balance         UserBalance?
+  createdGames    Game[]        @relation("GameCreator")
+  gamePlayers     GamePlayer[]
+  friendsAsUser   Friend[]      @relation("UserFriends")
+  friendsAsFriend Friend[]      @relation("FriendOfUser")
+  sentRequests    FriendRequest[] @relation("SentRequests")
+  receivedRequests FriendRequest[] @relation("ReceivedRequests")
+  orders          Order[]
+  comments        Comment[]
+  commentReplies  CommentReply[]
+  feedbacks       Feedback[]
+  gameHostReports GameHostReport[]
+
+  @@map("users")
+}
+
+model UserSession {
+  id         String    @id @default(uuid())
+  user_id    String
+  token      String?
+  im_token   String?
+  mcbox_key  String?
+  device_id  String?
+  created_at DateTime  @default(now())
+  expires_at DateTime?
+
+  user       User      @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@index([user_id])
+  @@map("user_sessions")
+}
+
+model UserBalance {
+  id               String  @id @default(uuid())
+  user_id          String  @unique
+  balance          Float   @default(0)
+  coupon_balance   Float   @default(0)
+  currency         String  @default("USD")
+
+  user             User    @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@map("user_balances")
+}
+
+model Game {
+  id                String   @id @default(uuid())
+  game_id           String   @unique
+  legacy_game_id    Int?     @unique @default(autoincrement())
+  name              String
+  creator_id        String
+  game_mode         String?
+  game_ver          String?
+  game_map          String?
+  max_players       Int      @default(10)
+  current_players   Int      @default(0)
+  locked            Int      @default(0)
+  locked_player_ids Int[]    @default([])
+  errcnt            Int      @default(0)
+  reported_times    Int      @default(0)
+  password          String?
+  status            String   @default("waiting")
+  ip                String?
+  port              Int?
+  udp_ip            String?
+  udp_port          Int?
+  created_at        DateTime @default(now())
+
+  creator           User     @relation("GameCreator", fields: [creator_id], references: [id])
+  players           GamePlayer[]
+  deniedPlayers     GameDeniedPlayer[]
+  hostReports       GameHostReport[]
+  comments          Comment[]
+
+  @@index([creator_id])
+  @@index([status])
+  @@index([game_ver, status])
+  @@map("games")
+}
+
+model GamePlayer {
+  id         String    @id @default(uuid())
+  game_id    String
+  user_id    String
+  role       String    @default("player")
+  state      String    @default("joined")
+  joined_at  DateTime  @default(now())
+
+  game       Game      @relation(fields: [game_id], references: [id], onDelete: Cascade)
+  user       User      @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@index([game_id])
+  @@index([user_id])
+  @@map("game_players")
+}
+
+model GameDeniedPlayer {
+  id         String   @id @default(uuid())
+  game_id    String
+  player_id  Int
+  created_at DateTime @default(now())
+
+  game       Game     @relation(fields: [game_id], references: [id], onDelete: Cascade)
+
+  @@unique([game_id, player_id])
+  @@index([player_id])
+  @@map("game_denied_players")
+}
+
+model GameHostReport {
+  id         String   @id @default(uuid())
+  game_id    String
+  user_id    String
+  created_at DateTime @default(now())
+
+  game       Game     @relation(fields: [game_id], references: [id], onDelete: Cascade)
+  user       User     @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@unique([game_id, user_id])
+  @@index([user_id])
+  @@map("game_host_reports")
+}
+
+model Friend {
+  id              String    @id @default(uuid())
+  user_id         String
+  friend_id       String
+  status          String    @default("pending")
+  request_time    DateTime  @default(now())
+  accepted_time   DateTime?
+
+  user            User      @relation("UserFriends", fields: [user_id], references: [id], onDelete: Cascade)
+  friend          User      @relation("FriendOfUser", fields: [friend_id], references: [id], onDelete: Cascade)
+
+  @@unique([user_id, friend_id])
+  @@index([user_id])
+  @@index([friend_id])
+  @@map("friends")
+}
+
+model FriendRequest {
+  id              String    @id @default(uuid())
+  from_user_id    String
+  to_user_id      String
+  status          String    @default("pending")
+  created_at      DateTime  @default(now())
+
+  from_user       User      @relation("SentRequests", fields: [from_user_id], references: [id], onDelete: Cascade)
+  to_user         User      @relation("ReceivedRequests", fields: [to_user_id], references: [id], onDelete: Cascade)
+
+  @@index([from_user_id])
+  @@index([to_user_id])
+  @@map("friend_requests")
+}
+
+model Order {
+  id            String   @id @default(uuid())
+  order_id      String   @unique
+  user_id       String
+  type          String
+  price         Float
+  props_id      String?
+  count         Int?
+  package_id    String?
+  currency      String   @default("USD")
+  status        String   @default("pending")
+  created_at    DateTime @default(now())
+
+  user          User     @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@index([user_id])
+  @@index([order_id])
+  @@map("orders")
+}
+
+model Package {
+  id          String  @id @default(uuid())
+  name        String
+  description String?
+  price       Float
+  props_id    String?
+  count       Int?
+  package_type String?
+
+  @@map("packages")
+}
+
+model VIPPackage {
+  id        String   @id @default(uuid())
+  name      String
+  price     Float
+  duration  Int
+  benefits  String?
+
+  @@map("vip_packages")
+}
+
+model Comment {
+  id         String    @id @default(uuid())
+  user_id    String
+  game_id    String
+  content    String
+  likes      Int       @default(0)
+  created_at DateTime  @default(now())
+
+  user       User      @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  game       Game      @relation(fields: [game_id], references: [id], onDelete: Cascade)
+  replies    CommentReply[]
+
+  @@index([game_id])
+  @@index([user_id])
+  @@map("comments")
+}
+
+model CommentReply {
+  id         String    @id @default(uuid())
+  comment_id String
+  user_id    String
+  content    String
+  created_at DateTime  @default(now())
+
+  comment    Comment   @relation(fields: [comment_id], references: [id], onDelete: Cascade)
+  user       User      @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@index([comment_id])
+  @@map("comment_replies")
+}
+
+model Feedback {
+  id               String    @id @default(uuid())
+  user_id          String
+  app_type         String?
+  feedback_type    String?
+  box_id           String?
+  nickname         String?
+  content          String
+  game_version     String?
+  product_version  String?
+  android_version  String?
+  device_name      String?
+  email            String?
+  country          String?
+  language         String?
+  network          String?
+  imei             String?
+  ip               String?
+  created_at       DateTime  @default(now())
+
+  user             User      @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@index([user_id])
+  @@map("feedbacks")
+}

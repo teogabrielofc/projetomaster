@@ -36,6 +36,61 @@
     return-void
 .end method
 
+.method private static filterCookies(Ljava/util/List;)Ljava/util/List;
+    .locals 7
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(Ljava/util/List<",
+            "Lokhttp3/Cookie;",
+            ">;)Ljava/util/List<",
+            "Lokhttp3/Cookie;",
+            ">;"
+        }
+    .end annotation
+
+    new-instance v0, Ljava/util/ArrayList;
+
+    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
+
+    if-eqz p0, :filter_cookies_done
+
+    invoke-interface {p0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object v1
+
+    :filter_cookies_loop
+    invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v2
+
+    if-eqz v2, :filter_cookies_done
+
+    invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Lokhttp3/Cookie;
+
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v5
+
+    invoke-virtual {v2}, Lokhttp3/Cookie;->expiresAt()J
+
+    move-result-wide v3
+
+    cmp-long v3, v3, v5
+
+    if-lez v3, :filter_cookies_loop
+
+    invoke-interface {v0, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    goto :filter_cookies_loop
+
+    :filter_cookies_done
+    return-object v0
+.end method
+
 
 # virtual methods
 .method public a(Ljava/lang/String;Lokhttp3/Cookie;)Lcom/groundhog/multiplayermaster/core/retrofit/a/a;
@@ -107,7 +162,9 @@
 
     iget-object v0, p0, Lcom/groundhog/multiplayermaster/core/retrofit/a/a;->a:Ljava/util/Map;
 
-    const-string v1, "mcuser.api.mcpemaster.com"
+    invoke-virtual {p1}, Lokhttp3/HttpUrl;->host()Ljava/lang/String;
+
+    move-result-object v1
 
     invoke-interface {v0, v1}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -115,21 +172,15 @@
 
     check-cast v0, Ljava/util/List;
 
-    if-eqz v0, :cond_0
+    invoke-static {v0}, Lcom/groundhog/multiplayermaster/core/retrofit/a/a;->filterCookies(Ljava/util/List;)Ljava/util/List;
 
-    :goto_0
+    move-result-object v0
+
     return-object v0
-
-    :cond_0
-    new-instance v0, Ljava/util/ArrayList;
-
-    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
-
-    goto :goto_0
 .end method
 
 .method public saveFromResponse(Lokhttp3/HttpUrl;Ljava/util/List;)V
-    .locals 2
+    .locals 3
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "(",
@@ -141,13 +192,17 @@
         }
     .end annotation
 
+    invoke-static {p2}, Lcom/groundhog/multiplayermaster/core/retrofit/a/a;->filterCookies(Ljava/util/List;)Ljava/util/List;
+
+    move-result-object v2
+
     iget-object v0, p0, Lcom/groundhog/multiplayermaster/core/retrofit/a/a;->a:Ljava/util/Map;
 
     invoke-virtual {p1}, Lokhttp3/HttpUrl;->host()Ljava/lang/String;
 
     move-result-object v1
 
-    invoke-interface {v0, v1, p2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-interface {v0, v1, v2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
     return-void
 .end method

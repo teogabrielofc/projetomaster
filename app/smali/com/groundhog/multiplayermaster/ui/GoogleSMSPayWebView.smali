@@ -64,7 +64,7 @@
 
     iput-object v0, p0, Lcom/groundhog/multiplayermaster/ui/GoogleSMSPayWebView;->f:Ljava/lang/String;
 
-    const-string v0, "http://mcapi.mcpemaster.com/static/mcbox/bannerSourcse/MultiplayerMaster/duianxinzhifunew/duandaiEN.html"
+    const-string v0, "__PROJETO_MASTER_SERVER_URL__/static/mcbox/bannerSourcse/MultiplayerMaster/duianxinzhifunew/duandaiEN.html"
 
     iput-object v0, p0, Lcom/groundhog/multiplayermaster/ui/GoogleSMSPayWebView;->g:Ljava/lang/String;
 
@@ -340,42 +340,42 @@
     goto :goto_0
 
     :pswitch_0
-    const-string v0, "http://mcapi.mcpemaster.com/static/mcbox/bannerSourcse/MultiplayerMaster/duianxinzhifunew/duandaiPT.html"
+    const-string v0, "__PROJETO_MASTER_SERVER_URL__/static/mcbox/bannerSourcse/MultiplayerMaster/duianxinzhifunew/duandaiPT.html"
 
     iput-object v0, p0, Lcom/groundhog/multiplayermaster/ui/GoogleSMSPayWebView;->g:Ljava/lang/String;
 
     goto :goto_1
 
     :pswitch_1
-    const-string v0, "http://mcapi.mcpemaster.com/static/mcbox/bannerSourcse/MultiplayerMaster/duianxinzhifunew/duandaiTH.html"
+    const-string v0, "__PROJETO_MASTER_SERVER_URL__/static/mcbox/bannerSourcse/MultiplayerMaster/duianxinzhifunew/duandaiTH.html"
 
     iput-object v0, p0, Lcom/groundhog/multiplayermaster/ui/GoogleSMSPayWebView;->g:Ljava/lang/String;
 
     goto :goto_1
 
     :pswitch_2
-    const-string v0, "http://mcapi.mcpemaster.com/static/mcbox/bannerSourcse/MultiplayerMaster/duianxinzhifunew/duandaiKO.html"
+    const-string v0, "__PROJETO_MASTER_SERVER_URL__/static/mcbox/bannerSourcse/MultiplayerMaster/duianxinzhifunew/duandaiKO.html"
 
     iput-object v0, p0, Lcom/groundhog/multiplayermaster/ui/GoogleSMSPayWebView;->g:Ljava/lang/String;
 
     goto :goto_1
 
     :pswitch_3
-    const-string v0, "http://mcapi.mcpemaster.com/static/mcbox/bannerSourcse/MultiplayerMaster/duianxinzhifunew/duandaiRU.html"
+    const-string v0, "__PROJETO_MASTER_SERVER_URL__/static/mcbox/bannerSourcse/MultiplayerMaster/duianxinzhifunew/duandaiRU.html"
 
     iput-object v0, p0, Lcom/groundhog/multiplayermaster/ui/GoogleSMSPayWebView;->g:Ljava/lang/String;
 
     goto :goto_1
 
     :pswitch_4
-    const-string v0, "http://mcapi.mcpemaster.com/static/mcbox/bannerSourcse/MultiplayerMaster/duianxinzhifunew/duandaiIN.html"
+    const-string v0, "__PROJETO_MASTER_SERVER_URL__/static/mcbox/bannerSourcse/MultiplayerMaster/duianxinzhifunew/duandaiIN.html"
 
     iput-object v0, p0, Lcom/groundhog/multiplayermaster/ui/GoogleSMSPayWebView;->g:Ljava/lang/String;
 
     goto :goto_1
 
     :pswitch_5
-    const-string v0, "http://mcapi.mcpemaster.com/static/mcbox/bannerSourcse/MultiplayerMaster/duianxinzhifunew/duandaiPHP.html"
+    const-string v0, "__PROJETO_MASTER_SERVER_URL__/static/mcbox/bannerSourcse/MultiplayerMaster/duianxinzhifunew/duandaiPHP.html"
 
     iput-object v0, p0, Lcom/groundhog/multiplayermaster/ui/GoogleSMSPayWebView;->g:Ljava/lang/String;
 

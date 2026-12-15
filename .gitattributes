@@ -1,0 +1,19 @@
+# Normalize text files in the repository; keep binaries untouched.
+* text=auto
+
+*.so binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.ico binary
+*.ttf binary
+*.otf binary
+*.dex binary
+*.bin binary
+*.ogg binary
+*.mp3 binary
+*.wav binary
+*.zip binary
+*.apk binary

@@ -515,6 +515,8 @@
 
     invoke-static {v0}, Lcom/b/a/b;->b(Ljava/lang/Object;)V
 
+    invoke-direct {p0}, Lcom/groundhog/multiplayermaster/ui/user/LoginActivity;->m()V
+
     goto :goto_1
 .end method
 
@@ -1646,8 +1648,76 @@
     return-void
 .end method
 
+.method private m()V
+    .locals 5
+
+    const v0, 0x7f0701c5
+
+    const/4 v1, 0x0
+
+    invoke-static {p0, v0, v1}, Lcom/groundhog/multiplayermaster/ui/a/ak;->a(Landroid/content/Context;ILandroid/content/DialogInterface$OnCancelListener;)V
+
+    const-string v0, "projeto_master_local_auth"
+    const/4 v1, 0x0
+    invoke-virtual {p0, v0, v1}, Lcom/groundhog/multiplayermaster/ui/user/LoginActivity;->getSharedPreferences(Ljava/lang/String;I)Landroid/content/SharedPreferences;
+    move-result-object v2
+    const-string v3, "installation_key"
+    const-string v0, ""
+    invoke-interface {v2, v3, v0}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v0
+    invoke-virtual {v0}, Ljava/lang/String;->length()I
+    move-result v1
+    const/16 v4, 0x40
+    if-eq v1, v4, :local_key_ready
+    invoke-static {}, Ljava/util/UUID;->randomUUID()Ljava/util/UUID;
+    move-result-object v0
+    invoke-virtual {v0}, Ljava/util/UUID;->toString()Ljava/lang/String;
+    move-result-object v0
+    invoke-static {}, Ljava/util/UUID;->randomUUID()Ljava/util/UUID;
+    move-result-object v1
+    invoke-virtual {v1}, Ljava/util/UUID;->toString()Ljava/lang/String;
+    move-result-object v1
+    invoke-virtual {v0, v1}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v0
+    const-string v1, "-"
+    const-string v4, ""
+    invoke-virtual {v0, v1, v4}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
+    move-result-object v0
+    invoke-interface {v2}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
+    move-result-object v2
+    invoke-interface {v2, v3, v0}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
+    invoke-interface {v2}, Landroid/content/SharedPreferences$Editor;->apply()V
+    :local_key_ready
+    const-string v1, "Conta local: Google não conectado"
+    const/4 v2, 0x1
+    invoke-static {p0, v1, v2}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+    move-result-object v1
+    invoke-virtual {v1}, Landroid/widget/Toast;->show()V
+    const-string v1, "Jogador local"
+    invoke-static {v0, v1}, Lcom/groundhog/multiplayermaster/core/retrofit/af;->loginLocal(Ljava/lang/String;Ljava/lang/String;)Lc/c;
+    move-result-object v0
+    invoke-static {}, Lc/a/b/a;->a()Lc/f;
+    move-result-object v1
+    invoke-virtual {v0, v1}, Lc/c;->a(Lc/f;)Lc/c;
+    move-result-object v0
+    new-instance v1, Lcom/groundhog/multiplayermaster/ui/user/LoginActivity$3;
+    invoke-direct {v1, p0}, Lcom/groundhog/multiplayermaster/ui/user/LoginActivity$3;-><init>(Lcom/groundhog/multiplayermaster/ui/user/LoginActivity;)V
+    const/4 v2, 0x1
+    iput-boolean v2, v1, Lcom/groundhog/multiplayermaster/ui/user/LoginActivity$3;->b:Z
+    invoke-virtual {v0, v1}, Lc/c;->a(Lc/d;)Lc/j;
+    move-result-object v0
+    invoke-virtual {p0, v0}, Lcom/groundhog/multiplayermaster/ui/user/LoginActivity;->a(Lc/j;)V
+    return-void
+.end method
+
 
 # virtual methods
+.method public loginLocal(Landroid/view/View;)V
+    .locals 0
+    invoke-direct {p0}, Lcom/groundhog/multiplayermaster/ui/user/LoginActivity;->m()V
+    return-void
+.end method
+
 .method protected onActivityResult(IILandroid/content/Intent;)V
     .locals 1
 
@@ -1697,9 +1767,7 @@
 
     invoke-virtual {v0}, Ljava/lang/Exception;->printStackTrace()V
 
-    const-string v0, "Login Failed. Please try again."
-
-    invoke-static {v0}, Lcom/groundhog/multiplayermaster/core/o/at;->a(Ljava/lang/String;)V
+    invoke-direct {p0}, Lcom/groundhog/multiplayermaster/ui/user/LoginActivity;->m()V
 
     goto :goto_0
 
@@ -1709,9 +1777,7 @@
 
     invoke-static {}, Lcom/groundhog/multiplayermaster/ui/a/ak;->b()V
 
-    const-string v0, "Login Failed. Please try again."
-
-    invoke-static {v0}, Lcom/groundhog/multiplayermaster/core/o/at;->a(Ljava/lang/String;)V
+    invoke-direct {p0}, Lcom/groundhog/multiplayermaster/ui/user/LoginActivity;->m()V
     :try_end_1
     .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_1} :catch_0
 

@@ -393,6 +393,134 @@
     return-object v0
 .end method
 
+.method private fixNativeLibraryPathElements(Ljava/lang/String;)V
+    .locals 9
+
+    :try_start_0
+    invoke-virtual {p0}, Lcom/mojang/minecraftpe/MainActivity;->getClassLoader()Ljava/lang/ClassLoader;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object v1
+
+    const-string v2, "pathList"
+
+    invoke-static {v1, v2}, Lcom/mojang/util/Utils;->getDeclaredFieldRecursive(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/reflect/Field;
+
+    move-result-object v1
+
+    const/4 v2, 0x1
+
+    invoke-virtual {v1, v2}, Ljava/lang/reflect/Field;->setAccessible(Z)V
+
+    invoke-virtual {v1, v0}, Ljava/lang/reflect/Field;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v3
+
+    invoke-virtual {v3}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object v4
+
+    const-string v1, "nativeLibraryDirectories"
+
+    invoke-static {v4, v1}, Lcom/mojang/util/Utils;->getDeclaredFieldRecursive(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/reflect/Field;
+
+    move-result-object v1
+
+    invoke-virtual {v1, v2}, Ljava/lang/reflect/Field;->setAccessible(Z)V
+
+    invoke-virtual {v1, v3}, Ljava/lang/reflect/Field;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Ljava/util/List;
+
+    new-instance v5, Ljava/util/ArrayList;
+
+    invoke-direct {v5, v1}, Ljava/util/ArrayList;-><init>(Ljava/util/Collection;)V
+
+    const-string v1, "systemNativeLibraryDirectories"
+
+    invoke-static {v4, v1}, Lcom/mojang/util/Utils;->getDeclaredFieldRecursive(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/reflect/Field;
+
+    move-result-object v1
+
+    invoke-virtual {v1, v2}, Ljava/lang/reflect/Field;->setAccessible(Z)V
+
+    invoke-virtual {v1, v3}, Ljava/lang/reflect/Field;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Ljava/util/List;
+
+    invoke-virtual {v5, v1}, Ljava/util/ArrayList;->addAll(Ljava/util/Collection;)Z
+
+    new-instance v6, Ljava/io/File;
+
+    invoke-direct {v6, p1}, Ljava/io/File;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v5, v6}, Ljava/util/ArrayList;->contains(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_0
+
+    const/4 v1, 0x0
+
+    invoke-virtual {v5, v1, v6}, Ljava/util/ArrayList;->add(ILjava/lang/Object;)V
+
+    :cond_0
+    new-array v6, v2, [Ljava/lang/Class;
+
+    const/4 v7, 0x0
+
+    const-class v8, Ljava/util/List;
+
+    aput-object v8, v6, v7
+
+    const-string v8, "makePathElements"
+
+    invoke-virtual {v4, v8, v6}, Ljava/lang/Class;->getDeclaredMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+
+    move-result-object v6
+
+    invoke-virtual {v6, v2}, Ljava/lang/reflect/Method;->setAccessible(Z)V
+
+    new-array v8, v2, [Ljava/lang/Object;
+
+    const/4 v7, 0x0
+
+    aput-object v5, v8, v7
+
+    invoke-virtual {v6, v7, v8}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v5
+
+    const-string v1, "nativeLibraryPathElements"
+
+    invoke-static {v4, v1}, Lcom/mojang/util/Utils;->getDeclaredFieldRecursive(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/reflect/Field;
+
+    move-result-object v1
+
+    invoke-virtual {v1, v2}, Ljava/lang/reflect/Field;->setAccessible(Z)V
+
+    invoke-virtual {v1, v3, v5}, Ljava/lang/reflect/Field;->set(Ljava/lang/Object;Ljava/lang/Object;)V
+    :try_end_0
+    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
+
+    goto :goto_0
+
+    :catch_0
+    move-exception v0
+
+    invoke-virtual {v0}, Ljava/lang/Throwable;->printStackTrace()V
+
+    :goto_0
+    return-void
+.end method
+
 .method private addLibraryDirToPath(Ljava/lang/String;)V
     .locals 6
 
@@ -5013,9 +5141,9 @@
     if-eqz v0, :cond_3
 
     :try_start_3
-    sget-object v0, Lcom/mojang/minecraftpe/MainActivity;->MC_012_NATIVE_LIBRARY_LOCATION_gnustl_shared:Ljava/lang/String;
+    const-string v0, "gnustl_shared"
 
-    invoke-static {v0}, Ljava/lang/System;->load(Ljava/lang/String;)V
+    invoke-static {v0}, Ljava/lang/System;->loadLibrary(Ljava/lang/String;)V
     :try_end_3
     .catch Ljava/lang/Throwable; {:try_start_3 .. :try_end_3} :catch_2
 
@@ -5079,6 +5207,10 @@
     sget-object v0, Lcom/mojang/minecraftpe/MainActivity;->MC_NATIVE_LIBRARY_DIR:Ljava/lang/String;
 
     invoke-direct {p0, v0}, Lcom/mojang/minecraftpe/MainActivity;->addLibraryDirToPathElements(Ljava/lang/String;)V
+
+    sget-object v0, Lcom/mojang/minecraftpe/MainActivity;->MC_NATIVE_LIBRARY_DIR:Ljava/lang/String;
+
+    invoke-direct {p0, v0}, Lcom/mojang/minecraftpe/MainActivity;->fixNativeLibraryPathElements(Ljava/lang/String;)V
 
     :try_start_6
     invoke-super {p0, p1}, Landroid/app/NativeActivity;->onCreate(Landroid/os/Bundle;)V

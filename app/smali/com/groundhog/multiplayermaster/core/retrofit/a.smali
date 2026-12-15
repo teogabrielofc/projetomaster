@@ -15,13 +15,13 @@
         }
     .end annotation
 
-    const-string v0, "http://mconlineadmin.multiplayermaster.com"
+    const-string v0, "__PROJETO_MASTER_SERVER_URL__"
 
     invoke-static {v0}, Lcom/groundhog/multiplayermaster/core/retrofit/a;->a(Ljava/lang/String;)Lc/c;
 
     move-result-object v0
 
-    const-string v1, "http://mconlineadmin.multiplayermaster.com"
+    const-string v1, "__PROJETO_MASTER_SERVER_URL__"
 
     invoke-static {v1}, Lcom/groundhog/multiplayermaster/core/retrofit/a;->a(Ljava/lang/String;)Lc/c;
 

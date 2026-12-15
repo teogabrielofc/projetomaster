@@ -183,6 +183,14 @@
 
     invoke-interface {v0, v1, v2}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
 
+    const-string v1, "key_auth_token"
+
+    const-string v2, ""
+
+    iput-object v2, p0, Lcom/groundhog/multiplayermaster/core/n/h;->j:Ljava/lang/String;
+
+    invoke-interface {v0, v1, v2}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
+
     invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->apply()V
 
     return-void
@@ -1571,7 +1579,7 @@
 .end method
 
 .method public b()V
-    .locals 0
+    .locals 1
 
     invoke-direct {p0}, Lcom/groundhog/multiplayermaster/core/n/h;->A()V
 
@@ -1590,6 +1598,16 @@
     invoke-direct {p0}, Lcom/groundhog/multiplayermaster/core/n/h;->I()Ljava/lang/String;
 
     invoke-direct {p0}, Lcom/groundhog/multiplayermaster/core/n/h;->D()V
+
+    invoke-virtual {p0}, Lcom/groundhog/multiplayermaster/core/n/h;->k()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    invoke-virtual {p0}, Lcom/groundhog/multiplayermaster/core/n/h;->n()V
+
+    :cond_0
 
     return-void
 .end method
@@ -1783,14 +1801,15 @@
     return v0
 
     :cond_1
-    iget-wide v2, p0, Lcom/groundhog/multiplayermaster/core/n/h;->m:J
+    invoke-virtual {p0}, Lcom/groundhog/multiplayermaster/core/n/h;->k()Z
 
-    const-wide/32 v4, 0x3b9aca00
+    move-result v1
 
-    cmp-long v1, v2, v4
+    if-eqz v1, :cond_2
 
-    if-gez v1, :cond_2
+    goto :goto_0
 
+    :cond_2
     iget-object v1, p0, Lcom/groundhog/multiplayermaster/core/n/h;->d:Lcom/groundhog/multiplayermaster/core/model/UserSimple;
 
     if-eqz v1, :cond_0
@@ -1807,7 +1826,6 @@
 
     if-lez v1, :cond_0
 
-    :cond_2
     iget-object v1, p0, Lcom/groundhog/multiplayermaster/core/n/h;->e:Ljava/lang/String;
 
     if-eqz v1, :cond_0

@@ -161,7 +161,7 @@
 
     move-result-object v0
 
-    const-string v1, "http://mcapi.mcpemaster.com/static/mcbox/mutiplayerMasterBananer/MT-10-23/Halloween_event.html"
+    const-string v1, "__PROJETO_MASTER_SERVER_URL__/static/mcbox/mutiplayerMasterBananer/MT-10-23/Halloween_event.html"
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

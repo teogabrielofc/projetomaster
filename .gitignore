@@ -1,0 +1,71 @@
+# Local temporary workspace and lab artifacts
+.tmp/
+*.tar.gz
+projetomaster-server-ready.*
+
+# Local automation / legacy supervisor files
+/server_agent_runner.py
+/server_agent_runner.sh
+/server_agent_status.json
+/server_agent_runner.log
+
+# Android build outputs and signed artifacts
+app/build/
+app/dist/
+app/*.apk
+app/*.ap_
+app/*.idsig
+*.apk
+*.ap_
+*.idsig
+*.orig
+
+# Signing material. Keep local only.
+/.env
+*.keystore
+*.jks
+*.p12
+*.pem
+*.key
+keystore.properties
+
+# Local logs and generated data
+*.log
+log*.txt
+logmultiplayer*.txt
+android_logs.txt
+logs/
+data/
+
+# Internal docs/debug dumps
+docs/debug-dumps/
+docs/plans/
+docs/superpowers/
+
+# Server dependencies/build output
+server/node_modules/
+server/dist/
+server/logs/
+server/data/
+server/coverage/
+server/.env
+server/.env.*
+!server/.env.example
+server-rs/target/
+
+# Python/tooling cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Editor and OS noise
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Imported source dumps kept only as local reference
+dnvprojeotmaster/
+projetomaster/
+projetomaster-main/
+projetomasterquedacerto/

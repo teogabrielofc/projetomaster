@@ -93,7 +93,7 @@
 
     invoke-virtual {v0, p1}, Lcom/groundhog/multiplayermaster/core/q;->a(I)V
 
-    invoke-static {p1}, Lcom/groundhog/multiplayermaster/core/jni/y;->a(I)V
+    nop
 
     return-void
 .end method

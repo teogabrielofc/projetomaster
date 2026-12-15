@@ -1062,6 +1062,18 @@
 .method static synthetic a(Lcom/groundhog/multiplayermaster/ui/slideMenu/SlidingMenuFragment;)V
     .locals 3
 
+    invoke-static {}, Lcom/groundhog/multiplayermaster/core/retrofit/af;->logout()Lc/c;
+
+    move-result-object v0
+
+    new-instance v1, Lcom/groundhog/multiplayermaster/ui/slideMenu/SlidingMenuFragment$LogoutObserver;
+
+    invoke-direct {v1}, Lcom/groundhog/multiplayermaster/ui/slideMenu/SlidingMenuFragment$LogoutObserver;-><init>()V
+
+    invoke-virtual {v0, v1}, Lc/c;->a(Lc/d;)Lc/j;
+
+    invoke-static {}, Lcom/groundhog/multiplayermaster/core/retrofit/af;->clearSessionCookies()V
+
     const/4 v1, 0x0
 
     invoke-static {v1}, Lcom/groundhog/multiplayermaster/utils/d/k;->a(I)V

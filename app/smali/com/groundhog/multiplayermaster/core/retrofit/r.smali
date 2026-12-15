@@ -3,6 +3,41 @@
 
 
 # virtual methods
+.method public abstract loginLocal(Ljava/lang/String;Ljava/lang/String;)Lc/c;
+    .param p1
+        .annotation runtime Lretrofit2/http/Field;
+            value = "localKey"
+        .end annotation
+    .end param
+    .param p2
+        .annotation runtime Lretrofit2/http/Field;
+            value = "nickname"
+        .end annotation
+    .end param
+    .annotation system Ldalvik/annotation/Signature;
+        value = { "(Ljava/lang/String;Ljava/lang/String;)Lc/c<", "Lcom/groundhog/multiplayermaster/core/retrofit/model/BoxUserInfoResp;", ">;" }
+    .end annotation
+    .annotation runtime Lretrofit2/http/FormUrlEncoded;
+    .end annotation
+    .annotation runtime Lretrofit2/http/POST;
+        value = "/api/m/mc/v4/user/login_local"
+    .end annotation
+.end method
+
+.method public abstract logout(Ljava/lang/String;)Lc/c;
+    .param p1    # Ljava/lang/String;
+        .annotation runtime Lretrofit2/http/Header;
+            value = "mcboxkey"
+        .end annotation
+    .end param
+    .annotation system Ldalvik/annotation/Signature;
+        value = { "(Ljava/lang/String;)Lc/c<", "Ljava/lang/Object;", ">;" }
+    .end annotation
+    .annotation runtime Lretrofit2/http/POST;
+        value = "/api/m/mc/v4/user/logout"
+    .end annotation
+.end method
+
 .method public abstract a()Lc/c;
     .annotation system Ldalvik/annotation/Signature;
         value = {

@@ -1247,33 +1247,7 @@
 .method private b(Ljava/lang/String;Landroid/content/Context;)V
     .locals 2
 
-    invoke-static {}, Lcom/tuboshu/sdk/kpayinternational/a;->c()Lcom/tuboshu/sdk/kpayinternational/b/a;
-
-    move-result-object v0
-
-    invoke-interface {v0}, Lcom/tuboshu/sdk/kpayinternational/b/a;->f()Z
-
-    move-result v0
-
-    if-eqz v0, :cond_0
-
-    invoke-direct {p0, p1, p2}, Lcom/groundhog/multiplayermaster/MainActivity;->c(Ljava/lang/String;Landroid/content/Context;)V
-
-    :goto_0
     return-void
-
-    :cond_0
-    invoke-static {}, Lcom/tuboshu/sdk/kpayinternational/a;->c()Lcom/tuboshu/sdk/kpayinternational/b/a;
-
-    move-result-object v0
-
-    new-instance v1, Lcom/groundhog/multiplayermaster/MainActivity$2;
-
-    invoke-direct {v1, p0, p1, p2}, Lcom/groundhog/multiplayermaster/MainActivity$2;-><init>(Lcom/groundhog/multiplayermaster/MainActivity;Ljava/lang/String;Landroid/content/Context;)V
-
-    invoke-interface {v0, v1}, Lcom/tuboshu/sdk/kpayinternational/b/a;->a(Lcom/tuboshu/sdk/kpayinternational/e/c;)V
-
-    goto :goto_0
 .end method
 
 .method private b(Z)V
@@ -1699,22 +1673,6 @@
 
 .method private c(Ljava/lang/String;Landroid/content/Context;)V
     .locals 2
-
-    invoke-static {}, Lcom/tuboshu/sdk/kpayinternational/a;->c()Lcom/tuboshu/sdk/kpayinternational/b/a;
-
-    move-result-object v0
-
-    new-instance v1, Lcom/groundhog/multiplayermaster/MainActivity$3;
-
-    invoke-direct {v1, p0, p2}, Lcom/groundhog/multiplayermaster/MainActivity$3;-><init>(Lcom/groundhog/multiplayermaster/MainActivity;Landroid/content/Context;)V
-
-    invoke-interface {v0, v1}, Lcom/tuboshu/sdk/kpayinternational/b/a;->a(Lcom/tuboshu/sdk/kpayinternational/e/d;)V
-
-    invoke-static {}, Lcom/tuboshu/sdk/kpayinternational/a;->c()Lcom/tuboshu/sdk/kpayinternational/b/a;
-
-    move-result-object v0
-
-    invoke-interface {v0, p1}, Lcom/tuboshu/sdk/kpayinternational/b/a;->a(Ljava/lang/String;)V
 
     return-void
 .end method

@@ -3879,9 +3879,24 @@
     iput-object v1, p0, Lcom/groundhog/multiplayermaster/ui/CreateGameActivity;->n:Ljava/util/List;
 
     :cond_1
+    invoke-direct {p0}, Lcom/groundhog/multiplayermaster/ui/CreateGameActivity;->requestStoragePermission()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_storage_permission_missing
+
     invoke-static {p0}, Lcom/groundhog/multiplayermaster/h/c;->a(Landroid/content/Context;)Ljava/util/List;
 
     move-result-object v1
+
+    goto :goto_storage_worlds_ready
+
+    :cond_storage_permission_missing
+    new-instance v1, Ljava/util/ArrayList;
+
+    invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
+
+    :goto_storage_worlds_ready
 
     iput-object v1, p0, Lcom/groundhog/multiplayermaster/ui/CreateGameActivity;->n:Ljava/util/List;
 
@@ -4011,6 +4026,109 @@
     goto :goto_2
 .end method
 
+.method private hasStoragePermission()Z
+    .locals 2
+
+    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v1, 0x17
+
+    if-ge v0, v1, :cond_has_storage_permission_api23
+
+    const/4 v0, 0x1
+
+    return v0
+
+    :cond_has_storage_permission_api23
+    const-string v0, "android.permission.READ_EXTERNAL_STORAGE"
+
+    invoke-virtual {p0, v0}, Landroid/content/Context;->checkSelfPermission(Ljava/lang/String;)I
+
+    move-result v0
+
+    if-eqz v0, :cond_has_storage_permission_granted
+
+    const/4 v0, 0x0
+
+    return v0
+
+    :cond_has_storage_permission_granted
+    const/4 v0, 0x1
+
+    return v0
+.end method
+
+.method private requestStoragePermission()Z
+    .locals 4
+
+    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v1, 0x17
+
+    if-ge v0, v1, :cond_storage_permission_api23
+
+    const/4 v0, 0x1
+
+    return v0
+
+    :cond_storage_permission_api23
+    const-string v0, "android.permission.READ_EXTERNAL_STORAGE"
+
+    invoke-virtual {p0, v0}, Landroid/content/Context;->checkSelfPermission(Ljava/lang/String;)I
+
+    move-result v0
+
+    if-eqz v0, :cond_storage_permission_granted
+
+    const/4 v0, 0x1
+
+    new-array v0, v0, [Ljava/lang/String;
+
+    const/4 v1, 0x0
+
+    const-string v2, "android.permission.READ_EXTERNAL_STORAGE"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x4d4d
+
+    invoke-static {p0, v0, v1}, Landroid/support/v4/app/c;->a(Landroid/app/Activity;[Ljava/lang/String;I)V
+
+    const/4 v0, 0x0
+
+    return v0
+
+    :cond_storage_permission_granted
+    const/4 v0, 0x1
+
+    return v0
+.end method
+
+.method public onRequestPermissionsResult(I[Ljava/lang/String;[I)V
+    .locals 1
+
+    invoke-super {p0, p1, p2, p3}, Lcom/groundhog/multiplayermaster/ui/a;->onRequestPermissionsResult(I[Ljava/lang/String;[I)V
+
+    const/16 v0, 0x4d4d
+
+    if-ne p1, v0, :cond_storage_permission_result_done
+
+    array-length v0, p3
+
+    if-lez v0, :cond_storage_permission_result_done
+
+    const/4 v0, 0x0
+
+    aget v0, p3, v0
+
+    if-nez v0, :cond_storage_permission_result_done
+
+    invoke-virtual {p0}, Lcom/groundhog/multiplayermaster/ui/CreateGameActivity;->recreate()V
+
+    :cond_storage_permission_result_done
+    return-void
+.end method
+
 .method protected onDestroy()V
     .locals 2
 
@@ -4125,6 +4243,12 @@
     iget-boolean v1, p0, Lcom/groundhog/multiplayermaster/ui/CreateGameActivity;->ah:Z
 
     if-nez v1, :cond_7
+
+    invoke-direct {p0}, Lcom/groundhog/multiplayermaster/ui/CreateGameActivity;->hasStoragePermission()Z
+
+    move-result v1
+
+    if-eqz v1, :goto_1
 
     invoke-static {p0}, Lcom/groundhog/multiplayermaster/h/c;->a(Landroid/content/Context;)Ljava/util/List;
 

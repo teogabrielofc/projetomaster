@@ -462,6 +462,8 @@
 
     move-result-object v3
 
+    if-eqz v3, :cond_skip_balance_1
+
     invoke-virtual {v3}, Lcom/groundhog/multiplayermaster/core/model/UserSimple;->getStampBalance()D
 
     move-result-wide v4
@@ -481,6 +483,8 @@
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     iget-object v0, p0, Lcom/groundhog/multiplayermaster/ui/StampActivity;->y:Landroid/widget/TextView;
+
+    :cond_skip_balance_1
 
     invoke-virtual {p0}, Lcom/groundhog/multiplayermaster/ui/StampActivity;->getResources()Landroid/content/res/Resources;
 
@@ -572,6 +576,8 @@
 
     move-result-object v3
 
+    if-eqz v3, :cond_skip_balance_2
+
     invoke-virtual {v3}, Lcom/groundhog/multiplayermaster/core/model/UserSimple;->getStampBalance()D
 
     move-result-wide v4
@@ -590,6 +596,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
+    :cond_skip_balance_2
     return-void
 .end method
 
@@ -604,6 +611,8 @@
     invoke-virtual {v0}, Lcom/groundhog/multiplayermaster/core/n/h;->d()Lcom/groundhog/multiplayermaster/core/model/UserSimple;
 
     move-result-object v0
+
+    if-eqz v0, :cond_skip_balance_3
 
     invoke-virtual {v0}, Lcom/groundhog/multiplayermaster/core/model/UserSimple;->getStampBalance()D
 
@@ -656,6 +665,7 @@
     invoke-static {v0, v1, v2}, Lcom/groundhog/multiplayermaster/core/o/ap;->ap(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     :goto_0
+    :cond_skip_balance_3
     return-void
 
     :cond_0
@@ -1793,6 +1803,8 @@
 
     move-result-object v3
 
+    if-eqz v3, :cond_skip_balance_4
+
     invoke-virtual {v3}, Lcom/groundhog/multiplayermaster/core/model/UserSimple;->getStampBalance()D
 
     move-result-wide v4
@@ -1813,6 +1825,8 @@
 
     iget-object v0, p0, Lcom/groundhog/multiplayermaster/ui/StampActivity;->x:Landroid/widget/TextView;
 
+    :cond_skip_balance_4
+
     invoke-virtual {p0}, Lcom/groundhog/multiplayermaster/ui/StampActivity;->getResources()Landroid/content/res/Resources;
 
     move-result-object v1
@@ -1830,6 +1844,8 @@
     invoke-virtual {v3}, Lcom/groundhog/multiplayermaster/core/n/h;->d()Lcom/groundhog/multiplayermaster/core/model/UserSimple;
 
     move-result-object v3
+
+    if-eqz v3, :cond_skip_balance_5
 
     invoke-virtual {v3}, Lcom/groundhog/multiplayermaster/core/model/UserSimple;->getStampBalance()D
 
@@ -1849,5 +1865,6 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
+    :cond_skip_balance_5
     return-void
 .end method

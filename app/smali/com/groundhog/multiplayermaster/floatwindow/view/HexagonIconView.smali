@@ -474,8 +474,6 @@
 
     invoke-virtual {p1, v3, v8, v8, v2}, Landroid/graphics/Canvas;->drawBitmap(Landroid/graphics/Bitmap;FFLandroid/graphics/Paint;)V
 
-    invoke-virtual {p1}, Landroid/graphics/Canvas;->restore()V
-
     invoke-virtual {v3}, Landroid/graphics/Bitmap;->recycle()V
 
     goto/16 :goto_0

@@ -243,9 +243,9 @@
 
     invoke-direct {v0}, Lretrofit2/Retrofit$Builder;-><init>()V
 
-    const-string v1, "http://mcapi.mcpemaster.com"
+     const-string v1, "__PROJETO_MASTER_SERVER_URL__"
 
-    invoke-virtual {v0, v1}, Lretrofit2/Retrofit$Builder;->baseUrl(Ljava/lang/String;)Lretrofit2/Retrofit$Builder;
+     invoke-virtual {v0, v1}, Lretrofit2/Retrofit$Builder;->baseUrl(Ljava/lang/String;)Lretrofit2/Retrofit$Builder;
 
     move-result-object v0
 
@@ -331,57 +331,57 @@
 
     invoke-direct {v0}, Lretrofit2/Retrofit$Builder;-><init>()V
 
-    const-string v1, "http://mcpay.api.mcpemaster.com"
+     const-string v1, "__PROJETO_MASTER_SERVER_URL__"
 
-    invoke-virtual {v0, v1}, Lretrofit2/Retrofit$Builder;->baseUrl(Ljava/lang/String;)Lretrofit2/Retrofit$Builder;
+     invoke-virtual {v0, v1}, Lretrofit2/Retrofit$Builder;->baseUrl(Ljava/lang/String;)Lretrofit2/Retrofit$Builder;
 
-    move-result-object v0
+     move-result-object v0
 
-    invoke-static {}, Lretrofit2/converter/gson/GsonConverterFactory;->create()Lretrofit2/converter/gson/GsonConverterFactory;
+     invoke-static {}, Lretrofit2/converter/gson/GsonConverterFactory;->create()Lretrofit2/converter/gson/GsonConverterFactory;
 
-    move-result-object v1
+     move-result-object v1
 
-    invoke-virtual {v0, v1}, Lretrofit2/Retrofit$Builder;->addConverterFactory(Lretrofit2/Converter$Factory;)Lretrofit2/Retrofit$Builder;
+     invoke-virtual {v0, v1}, Lretrofit2/Retrofit$Builder;->addConverterFactory(Lretrofit2/Converter$Factory;)Lretrofit2/Retrofit$Builder;
 
-    move-result-object v0
+     move-result-object v0
 
-    invoke-static {}, Lretrofit2/adapter/rxjava/RxJavaCallAdapterFactory;->create()Lretrofit2/adapter/rxjava/RxJavaCallAdapterFactory;
+     invoke-static {}, Lretrofit2/adapter/rxjava/RxJavaCallAdapterFactory;->create()Lretrofit2/adapter/rxjava/RxJavaCallAdapterFactory;
 
-    move-result-object v1
+     move-result-object v1
 
-    invoke-virtual {v0, v1}, Lretrofit2/Retrofit$Builder;->addCallAdapterFactory(Lretrofit2/CallAdapter$Factory;)Lretrofit2/Retrofit$Builder;
+     invoke-virtual {v0, v1}, Lretrofit2/Retrofit$Builder;->addCallAdapterFactory(Lretrofit2/CallAdapter$Factory;)Lretrofit2/Retrofit$Builder;
 
-    move-result-object v0
+     move-result-object v0
 
-    invoke-virtual {v0}, Lretrofit2/Retrofit$Builder;->build()Lretrofit2/Retrofit;
+     invoke-virtual {v0}, Lretrofit2/Retrofit$Builder;->build()Lretrofit2/Retrofit;
 
-    move-result-object v0
+     move-result-object v0
 
-    const-class v1, Lcom/groundhog/multiplayermaster/core/retrofit/w;
+     const-class v1, Lcom/groundhog/multiplayermaster/core/retrofit/w;
 
-    invoke-virtual {v0, v1}, Lretrofit2/Retrofit;->create(Ljava/lang/Class;)Ljava/lang/Object;
+     invoke-virtual {v0, v1}, Lretrofit2/Retrofit;->create(Ljava/lang/Class;)Ljava/lang/Object;
 
-    move-result-object v0
+     move-result-object v0
 
-    check-cast v0, Lcom/groundhog/multiplayermaster/core/retrofit/w;
+     check-cast v0, Lcom/groundhog/multiplayermaster/core/retrofit/w;
 
-    invoke-interface {v0, p0, p1, p2, p3}, Lcom/groundhog/multiplayermaster/core/retrofit/w;->a(Ljava/lang/String;IILjava/lang/String;)Lc/c;
+     invoke-interface {v0, p0, p1, p2, p3}, Lcom/groundhog/multiplayermaster/core/retrofit/w;->a(Ljava/lang/String;IILjava/lang/String;)Lc/c;
 
-    move-result-object v0
+     move-result-object v0
 
-    invoke-static {}, Lc/h/d;->d()Lc/f;
+     invoke-static {}, Lc/h/d;->d()Lc/f;
 
-    move-result-object v1
+     move-result-object v1
 
-    invoke-virtual {v0, v1}, Lc/c;->b(Lc/f;)Lc/c;
+     invoke-virtual {v0, v1}, Lc/c;->b(Lc/f;)Lc/c;
 
-    move-result-object v0
+     move-result-object v0
 
-    invoke-static {}, Lc/a/b/a;->a()Lc/f;
+     invoke-static {}, Lc/a/b/a;->a()Lc/f;
 
-    move-result-object v1
+     move-result-object v1
 
-    invoke-virtual {v0, v1}, Lc/c;->a(Lc/f;)Lc/c;
+     invoke-virtual {v0, v1}, Lc/c;->a(Lc/f;)Lc/c;
 
     move-result-object v0
 
@@ -521,9 +521,9 @@
 
     invoke-direct {v0}, Lretrofit2/Retrofit$Builder;-><init>()V
 
-    const-string v1, "http://34.193.176.50:80"
+     const-string v1, "__PROJETO_MASTER_SERVER_URL__"
 
-    invoke-virtual {v0, v1}, Lretrofit2/Retrofit$Builder;->baseUrl(Ljava/lang/String;)Lretrofit2/Retrofit$Builder;
+     invoke-virtual {v0, v1}, Lretrofit2/Retrofit$Builder;->baseUrl(Ljava/lang/String;)Lretrofit2/Retrofit$Builder;
 
     move-result-object v0
 
@@ -648,71 +648,71 @@
 
     invoke-direct {v0}, Lretrofit2/Retrofit$Builder;-><init>()V
 
-    const-string v1, "http://mcpay.api.mcpemaster.com"
+     const-string v1, "__PROJETO_MASTER_SERVER_URL__"
 
-    invoke-virtual {v0, v1}, Lretrofit2/Retrofit$Builder;->baseUrl(Ljava/lang/String;)Lretrofit2/Retrofit$Builder;
+     invoke-virtual {v0, v1}, Lretrofit2/Retrofit$Builder;->baseUrl(Ljava/lang/String;)Lretrofit2/Retrofit$Builder;
 
-    move-result-object v0
+     move-result-object v0
 
-    invoke-static {}, Lretrofit2/converter/gson/GsonConverterFactory;->create()Lretrofit2/converter/gson/GsonConverterFactory;
+     invoke-static {}, Lretrofit2/converter/gson/GsonConverterFactory;->create()Lretrofit2/converter/gson/GsonConverterFactory;
 
-    move-result-object v1
+     move-result-object v1
 
-    invoke-virtual {v0, v1}, Lretrofit2/Retrofit$Builder;->addConverterFactory(Lretrofit2/Converter$Factory;)Lretrofit2/Retrofit$Builder;
+     invoke-virtual {v0, v1}, Lretrofit2/Retrofit$Builder;->addConverterFactory(Lretrofit2/Converter$Factory;)Lretrofit2/Retrofit$Builder;
 
-    move-result-object v0
+     move-result-object v0
 
-    invoke-static {}, Lretrofit2/adapter/rxjava/RxJavaCallAdapterFactory;->create()Lretrofit2/adapter/rxjava/RxJavaCallAdapterFactory;
+     invoke-static {}, Lretrofit2/adapter/rxjava/RxJavaCallAdapterFactory;->create()Lretrofit2/adapter/rxjava/RxJavaCallAdapterFactory;
 
-    move-result-object v1
+     move-result-object v1
 
-    invoke-virtual {v0, v1}, Lretrofit2/Retrofit$Builder;->addCallAdapterFactory(Lretrofit2/CallAdapter$Factory;)Lretrofit2/Retrofit$Builder;
+     invoke-virtual {v0, v1}, Lretrofit2/Retrofit$Builder;->addCallAdapterFactory(Lretrofit2/CallAdapter$Factory;)Lretrofit2/Retrofit$Builder;
 
-    move-result-object v0
+     move-result-object v0
 
-    invoke-virtual {v0}, Lretrofit2/Retrofit$Builder;->build()Lretrofit2/Retrofit;
+     invoke-virtual {v0}, Lretrofit2/Retrofit$Builder;->build()Lretrofit2/Retrofit;
 
-    move-result-object v0
+     move-result-object v0
 
-    const-class v1, Lcom/groundhog/multiplayermaster/core/retrofit/ae;
+     const-class v1, Lcom/groundhog/multiplayermaster/core/retrofit/ae;
 
-    invoke-virtual {v0, v1}, Lretrofit2/Retrofit;->create(Ljava/lang/Class;)Ljava/lang/Object;
+     invoke-virtual {v0, v1}, Lretrofit2/Retrofit;->create(Ljava/lang/Class;)Ljava/lang/Object;
 
-    move-result-object v0
+     move-result-object v0
 
-    check-cast v0, Lcom/groundhog/multiplayermaster/core/retrofit/ae;
+     check-cast v0, Lcom/groundhog/multiplayermaster/core/retrofit/ae;
 
-    move-object v1, p0
+     move-object v1, p0
 
-    move-object v2, p1
+     move-object v2, p1
 
-    move-object v3, p2
+     move-object v3, p2
 
-    move v4, p3
+     move v4, p3
 
-    move-object v5, p4
+     move-object v5, p4
 
-    move v6, p5
+     move v6, p5
 
-    move v7, p6
+     move v7, p6
 
-    invoke-interface/range {v0 .. v7}, Lcom/groundhog/multiplayermaster/core/retrofit/ae;->a(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;II)Lc/c;
+     invoke-interface/range {v0 .. v7}, Lcom/groundhog/multiplayermaster/core/retrofit/ae;->a(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;II)Lc/c;
 
-    move-result-object v0
+     move-result-object v0
 
-    invoke-static {}, Lc/h/d;->d()Lc/f;
+     invoke-static {}, Lc/h/d;->d()Lc/f;
 
-    move-result-object v1
+     move-result-object v1
 
-    invoke-virtual {v0, v1}, Lc/c;->b(Lc/f;)Lc/c;
+     invoke-virtual {v0, v1}, Lc/c;->b(Lc/f;)Lc/c;
 
-    move-result-object v0
+     move-result-object v0
 
-    invoke-static {}, Lc/a/b/a;->a()Lc/f;
+     invoke-static {}, Lc/a/b/a;->a()Lc/f;
 
-    move-result-object v1
+     move-result-object v1
 
-    invoke-virtual {v0, v1}, Lc/c;->a(Lc/f;)Lc/c;
+     invoke-virtual {v0, v1}, Lc/c;->a(Lc/f;)Lc/c;
 
     move-result-object v0
 
@@ -2245,15 +2245,15 @@
 
     invoke-virtual {v0, p2}, Lcom/groundhog/multiplayermaster/core/n/h;->a(Lcom/groundhog/multiplayermaster/core/retrofit/model/LoginOnlineResponse;)V
 
-    invoke-static {}, Lcom/groundhog/multiplayermaster/core/McGameAgent;->a()Lcom/groundhog/multiplayermaster/core/McGameAgent;
+    nop
 
-    move-result-object v0
+    nop
 
-    invoke-virtual {p2}, Lcom/groundhog/multiplayermaster/core/retrofit/model/LoginOnlineResponse;->getUid()I
+    nop
 
-    move-result v1
+    nop
 
-    invoke-virtual {v0, v1}, Lcom/groundhog/multiplayermaster/core/McGameAgent;->a(I)V
+    nop
 
     invoke-virtual {p0}, Lcom/groundhog/multiplayermaster/core/g/b;->d()V
 
@@ -2364,28 +2364,6 @@
     move-result v0
 
     if-nez v0, :cond_0
-
-    new-instance v0, Ljava/lang/StringBuilder;
-
-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v1, "lzh--->"
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    iget-object v1, p0, Lcom/groundhog/multiplayermaster/serverapi/netgen/rsp/GetTokenRsp;->authToken:Ljava/lang/String;
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v0
-
-    invoke-static {v0}, Lcom/b/a/b;->b(Ljava/lang/Object;)V
 
     const-string v0, "ok"
 
@@ -2560,7 +2538,7 @@
 
     invoke-direct {v0}, Lretrofit2/Retrofit$Builder;-><init>()V
 
-    const-string v1, "http://mcpay.api.mcpemaster.com"
+    const-string v1, "__PROJETO_MASTER_SERVER_URL__"
 
     invoke-virtual {v0, v1}, Lretrofit2/Retrofit$Builder;->baseUrl(Ljava/lang/String;)Lretrofit2/Retrofit$Builder;
 
@@ -3257,7 +3235,7 @@
 
     invoke-direct {v0}, Lretrofit2/Retrofit$Builder;-><init>()V
 
-    const-string v1, "http://mcpay.api.mcpemaster.com"
+    const-string v1, "__PROJETO_MASTER_SERVER_URL__"
 
     invoke-virtual {v0, v1}, Lretrofit2/Retrofit$Builder;->baseUrl(Ljava/lang/String;)Lretrofit2/Retrofit$Builder;
 
@@ -3377,7 +3355,7 @@
 
     invoke-direct {v0}, Lretrofit2/Retrofit$Builder;-><init>()V
 
-    const-string v1, "http://mcpay.api.mcpemaster.com"
+    const-string v1, "__PROJETO_MASTER_SERVER_URL__"
 
     invoke-virtual {v0, v1}, Lretrofit2/Retrofit$Builder;->baseUrl(Ljava/lang/String;)Lretrofit2/Retrofit$Builder;
 
@@ -3648,7 +3626,7 @@
 
     invoke-direct {v0}, Lretrofit2/Retrofit$Builder;-><init>()V
 
-    const-string v1, "http://mcpay.api.mcpemaster.com"
+    const-string v1, "__PROJETO_MASTER_SERVER_URL__"
 
     invoke-virtual {v0, v1}, Lretrofit2/Retrofit$Builder;->baseUrl(Ljava/lang/String;)Lretrofit2/Retrofit$Builder;
 
@@ -3725,7 +3703,7 @@
 
     invoke-direct {v0}, Lretrofit2/Retrofit$Builder;-><init>()V
 
-    const-string v1, "http://mcpay.api.mcpemaster.com"
+    const-string v1, "__PROJETO_MASTER_SERVER_URL__"
 
     invoke-virtual {v0, v1}, Lretrofit2/Retrofit$Builder;->baseUrl(Ljava/lang/String;)Lretrofit2/Retrofit$Builder;
 
@@ -3907,7 +3885,7 @@
 
     invoke-direct {v0}, Lretrofit2/Retrofit$Builder;-><init>()V
 
-    const-string v1, "http://mcpay.api.mcpemaster.com"
+    const-string v1, "__PROJETO_MASTER_SERVER_URL__"
 
     invoke-virtual {v0, v1}, Lretrofit2/Retrofit$Builder;->baseUrl(Ljava/lang/String;)Lretrofit2/Retrofit$Builder;
 
@@ -3998,7 +3976,7 @@
 
     move-result-object v0
 
-    const-string v1, "http://mconlineadmin.multiplayermaster.com"
+    const-string v1, "__PROJETO_MASTER_SERVER_URL__"
 
     invoke-virtual {v0, v1}, Lretrofit2/Retrofit$Builder;->baseUrl(Ljava/lang/String;)Lretrofit2/Retrofit$Builder;
 
@@ -4173,7 +4151,7 @@
 
     invoke-direct {v0}, Lretrofit2/Retrofit$Builder;-><init>()V
 
-    const-string v1, "http://mcpay.api.mcpemaster.com"
+    const-string v1, "__PROJETO_MASTER_SERVER_URL__"
 
     invoke-virtual {v0, v1}, Lretrofit2/Retrofit$Builder;->baseUrl(Ljava/lang/String;)Lretrofit2/Retrofit$Builder;
 
@@ -4364,7 +4342,7 @@
 
     move-result-object v0
 
-    const-string v1, "http://mconlineadmin.multiplayermaster.com"
+    const-string v1, "__PROJETO_MASTER_SERVER_URL__"
 
     invoke-virtual {v0, v1}, Lretrofit2/Retrofit$Builder;->baseUrl(Ljava/lang/String;)Lretrofit2/Retrofit$Builder;
 
@@ -4429,7 +4407,7 @@
 
     invoke-direct {v0}, Lretrofit2/Retrofit$Builder;-><init>()V
 
-    const-string v1, "http://mcpay.api.mcpemaster.com"
+    const-string v1, "__PROJETO_MASTER_SERVER_URL__"
 
     invoke-virtual {v0, v1}, Lretrofit2/Retrofit$Builder;->baseUrl(Ljava/lang/String;)Lretrofit2/Retrofit$Builder;
 
@@ -4489,7 +4467,7 @@
 
 # virtual methods
 .method public a(Lcom/groundhog/multiplayermaster/core/g/b$b;)Lc/j;
-    .locals 6
+    .locals 1
 
     invoke-static {}, Lcom/groundhog/multiplayermaster/core/n/h;->a()Lcom/groundhog/multiplayermaster/core/n/h;
 
@@ -4499,7 +4477,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_1
 
     invoke-static {}, Lcom/groundhog/multiplayermaster/core/n/h;->a()Lcom/groundhog/multiplayermaster/core/n/h;
 
@@ -4509,74 +4487,23 @@
 
     move-result v0
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_0
+
+    goto :cond_1
 
     :cond_0
-    const-string v0, "=====> visitor login to Server, uid=%d"
-
-    const/4 v1, 0x1
-
-    new-array v1, v1, [Ljava/lang/Object;
-
-    const/4 v2, 0x0
-
-    invoke-static {}, Lcom/groundhog/multiplayermaster/core/n/h;->a()Lcom/groundhog/multiplayermaster/core/n/h;
-
-    move-result-object v3
-
-    invoke-virtual {v3}, Lcom/groundhog/multiplayermaster/core/n/h;->s()J
-
-    move-result-wide v4
-
-    invoke-static {v4, v5}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
-
-    move-result-object v3
-
-    aput-object v3, v1, v2
-
-    invoke-static {v0, v1}, Lcom/b/a/b;->a(Ljava/lang/String;[Ljava/lang/Object;)V
-
-    invoke-static {}, Lcom/groundhog/multiplayermaster/core/n/h;->a()Lcom/groundhog/multiplayermaster/core/n/h;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Lcom/groundhog/multiplayermaster/core/n/h;->s()J
-
-    move-result-wide v0
-
-    invoke-static {v0, v1}, Lcom/groundhog/multiplayermaster/core/retrofit/af;->a(J)Lc/c;
-
-    move-result-object v0
-
-    invoke-static {}, Lc/a/b/a;->a()Lc/f;
-
-    move-result-object v1
-
-    invoke-virtual {v0, v1}, Lc/c;->a(Lc/f;)Lc/c;
-
-    move-result-object v0
-
-    invoke-static {p0, p1}, Lcom/groundhog/multiplayermaster/core/g/ah;->a(Lcom/groundhog/multiplayermaster/core/g/b;Lcom/groundhog/multiplayermaster/core/g/b$b;)Lc/c/b;
-
-    move-result-object v1
-
-    invoke-static {p1}, Lcom/groundhog/multiplayermaster/core/g/ai;->a(Lcom/groundhog/multiplayermaster/core/g/b$b;)Lc/c/b;
-
-    move-result-object v2
-
-    invoke-virtual {v0, v1, v2}, Lc/c;->a(Lc/c/b;Lc/c/b;)Lc/j;
-
-    move-result-object v0
-
-    :goto_0
-    return-object v0
-
-    :cond_1
     invoke-interface {p1}, Lcom/groundhog/multiplayermaster/core/g/b$b;->b()V
 
     const/4 v0, 0x0
 
-    goto :goto_0
+    return-object v0
+
+    :cond_1
+    invoke-interface {p1}, Lcom/groundhog/multiplayermaster/core/g/b$b;->a()V
+
+    const/4 v0, 0x0
+
+    return-object v0
 .end method
 
 .method public a()V

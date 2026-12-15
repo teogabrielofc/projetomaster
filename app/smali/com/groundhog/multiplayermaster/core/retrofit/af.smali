@@ -253,13 +253,13 @@
         }
     .end annotation
 
-    const-string v0, "http://push-1503452010.us-east-1.elb.amazonaws.com"
+    const-string v0, "__PROJETO_MASTER_SERVER_URL__"
 
     invoke-static {v0, p0, p1, p2, p3}, Lcom/groundhog/multiplayermaster/core/retrofit/af;->a(Ljava/lang/String;JLjava/lang/String;Ljava/lang/String;)Lc/c;
 
     move-result-object v0
 
-    const-string v1, "http://push-1503452010.us-east-1.elb.amazonaws.com"
+    const-string v1, "__PROJETO_MASTER_SERVER_URL__"
 
     invoke-static {v1, p0, p1, p2, p3}, Lcom/groundhog/multiplayermaster/core/retrofit/af;->a(Ljava/lang/String;JLjava/lang/String;Ljava/lang/String;)Lc/c;
 
@@ -269,7 +269,7 @@
 
     move-result-object v0
 
-    const-string v1, "http://push-1503452010.us-east-1.elb.amazonaws.com"
+    const-string v1, "__PROJETO_MASTER_SERVER_URL__"
 
     invoke-static {v1, p0, p1, p2, p3}, Lcom/groundhog/multiplayermaster/core/retrofit/af;->a(Ljava/lang/String;JLjava/lang/String;Ljava/lang/String;)Lc/c;
 
@@ -279,7 +279,7 @@
 
     move-result-object v0
 
-    const-string v1, "http://push-1503452010.us-east-1.elb.amazonaws.com"
+    const-string v1, "__PROJETO_MASTER_SERVER_URL__"
 
     invoke-static {v1, p0, p1, p2, p3}, Lcom/groundhog/multiplayermaster/core/retrofit/af;->a(Ljava/lang/String;JLjava/lang/String;Ljava/lang/String;)Lc/c;
 
@@ -706,7 +706,7 @@
         }
     .end annotation
 
-    const-string v0, "http://mcuser.api.mcpemaster.com"
+    const-string v0, "__PROJETO_MASTER_SERVER_URL__"
 
     invoke-static {v0, p0, p1, p2, p3}, Lcom/groundhog/multiplayermaster/core/retrofit/af;->a(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lc/c;
 
@@ -807,9 +807,7 @@
 
     check-cast v0, Lcom/groundhog/multiplayermaster/core/retrofit/r;
 
-    invoke-virtual {v1}, Landroid/telephony/TelephonyManager;->getDeviceId()Ljava/lang/String;
-
-    move-result-object v4
+    const-string v4, ""
 
     invoke-static {}, Lcom/groundhog/multiplayermaster/mainexport/a;->a()Landroid/app/Application;
 
@@ -916,7 +914,7 @@
 
     invoke-direct {v4}, Lokhttp3/Cookie$Builder;-><init>()V
 
-    const-string v5, "mcuser.api.mcpemaster.com"
+    const-string v5, "__PROJETO_MASTER_SERVER_HOST__"
 
     invoke-virtual {v4, v5}, Lokhttp3/Cookie$Builder;->domain(Ljava/lang/String;)Lokhttp3/Cookie$Builder;
 
@@ -946,7 +944,7 @@
 
     move-result-object v1
 
-    const-string v4, "mcuser.api.mcpemaster.com"
+    const-string v4, "__PROJETO_MASTER_SERVER_HOST__"
 
     invoke-virtual {v0, v4, v1}, Lcom/groundhog/multiplayermaster/core/retrofit/a/a;->a(Ljava/lang/String;Lokhttp3/Cookie;)Lcom/groundhog/multiplayermaster/core/retrofit/a/a;
 
@@ -1050,7 +1048,7 @@
         }
     .end annotation
 
-    const-string v0, "http://mcuser.api.mcpemaster.com"
+    const-string v0, "__PROJETO_MASTER_SERVER_URL__"
 
     invoke-static {v0, p0, p1, p2, p3}, Lcom/groundhog/multiplayermaster/core/retrofit/af;->b(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lc/c;
 
@@ -1151,9 +1149,7 @@
 
     check-cast v0, Lcom/groundhog/multiplayermaster/core/retrofit/r;
 
-    invoke-virtual {v1}, Landroid/telephony/TelephonyManager;->getDeviceId()Ljava/lang/String;
-
-    move-result-object v4
+    const-string v4, ""
 
     invoke-static {}, Lcom/groundhog/multiplayermaster/mainexport/a;->a()Landroid/app/Application;
 
@@ -1201,7 +1197,7 @@
 
     check-cast v0, Ljava/lang/CharSequence;
 
-    const-string v1, "mcuser.api.mcpemaster.com"
+    const-string v1, "__PROJETO_MASTER_SERVER_HOST__"
 
     invoke-static {v0, v1}, Lorg/a/a/b/g;->a(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
@@ -1325,7 +1321,7 @@
         }
     .end annotation
 
-    const-string v0, "http://mcuser.api.mcpemaster.com"
+    const-string v0, "__PROJETO_MASTER_SERVER_URL__"
 
     invoke-static {v0, p0, p1, p2, p3}, Lcom/groundhog/multiplayermaster/core/retrofit/af;->c(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lc/c;
 
@@ -1426,9 +1422,7 @@
 
     check-cast v0, Lcom/groundhog/multiplayermaster/core/retrofit/r;
 
-    invoke-virtual {v1}, Landroid/telephony/TelephonyManager;->getDeviceId()Ljava/lang/String;
-
-    move-result-object v4
+    const-string v4, ""
 
     invoke-static {}, Lcom/groundhog/multiplayermaster/mainexport/a;->a()Landroid/app/Application;
 
@@ -1467,6 +1461,149 @@
     return-object v0
 .end method
 
+.method public static loginLocal(Ljava/lang/String;Ljava/lang/String;)Lc/c;
+    .locals 3
+    new-instance v0, Lretrofit2/Retrofit$Builder;
+    invoke-direct {v0}, Lretrofit2/Retrofit$Builder;-><init>()V
+    invoke-static {}, Lcom/groundhog/multiplayermaster/core/retrofit/af;->c()Lokhttp3/OkHttpClient;
+    move-result-object v1
+    invoke-virtual {v0, v1}, Lretrofit2/Retrofit$Builder;->client(Lokhttp3/OkHttpClient;)Lretrofit2/Retrofit$Builder;
+    const-string v1, "__PROJETO_MASTER_SERVER_URL__/"
+    invoke-virtual {v0, v1}, Lretrofit2/Retrofit$Builder;->baseUrl(Ljava/lang/String;)Lretrofit2/Retrofit$Builder;
+    invoke-static {}, Lcom/groundhog/multiplayermaster/core/retrofit/af$a;->a()Lcom/groundhog/multiplayermaster/core/retrofit/af$a;
+    move-result-object v1
+    invoke-virtual {v0, v1}, Lretrofit2/Retrofit$Builder;->addConverterFactory(Lretrofit2/Converter$Factory;)Lretrofit2/Retrofit$Builder;
+    invoke-static {}, Lretrofit2/adapter/rxjava/RxJavaCallAdapterFactory;->create()Lretrofit2/adapter/rxjava/RxJavaCallAdapterFactory;
+    move-result-object v1
+    invoke-virtual {v0, v1}, Lretrofit2/Retrofit$Builder;->addCallAdapterFactory(Lretrofit2/CallAdapter$Factory;)Lretrofit2/Retrofit$Builder;
+    invoke-virtual {v0}, Lretrofit2/Retrofit$Builder;->build()Lretrofit2/Retrofit;
+    move-result-object v0
+    const-class v1, Lcom/groundhog/multiplayermaster/core/retrofit/r;
+    invoke-virtual {v0, v1}, Lretrofit2/Retrofit;->create(Ljava/lang/Class;)Ljava/lang/Object;
+    move-result-object v0
+    check-cast v0, Lcom/groundhog/multiplayermaster/core/retrofit/r;
+    invoke-interface {v0, p0, p1}, Lcom/groundhog/multiplayermaster/core/retrofit/r;->loginLocal(Ljava/lang/String;Ljava/lang/String;)Lc/c;
+    move-result-object v0
+    invoke-static {}, Lc/h/d;->d()Lc/f;
+    move-result-object v1
+    invoke-virtual {v0, v1}, Lc/c;->b(Lc/f;)Lc/c;
+    move-result-object v0
+    return-object v0
+.end method
+
+.method public static logout()Lc/c;
+    .locals 5
+
+    invoke-static {}, Lcom/groundhog/multiplayermaster/core/retrofit/af;->b()Ljava/util/Map;
+
+    move-result-object v0
+
+    const/4 v4, 0x0
+
+    if-eqz v0, :logout_credential_ready
+
+    const-string v1, "mcboxkey"
+
+    invoke-interface {v0, v1}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v4
+
+    check-cast v4, Ljava/lang/String;
+
+    :logout_credential_ready
+    new-instance v0, Lretrofit2/Retrofit$Builder;
+
+    invoke-direct {v0}, Lretrofit2/Retrofit$Builder;-><init>()V
+
+    invoke-static {}, Lcom/groundhog/multiplayermaster/core/retrofit/af;->c()Lokhttp3/OkHttpClient;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Lretrofit2/Retrofit$Builder;->client(Lokhttp3/OkHttpClient;)Lretrofit2/Retrofit$Builder;
+
+    const-string v1, "__PROJETO_MASTER_SERVER_URL__/"
+
+    invoke-virtual {v0, v1}, Lretrofit2/Retrofit$Builder;->baseUrl(Ljava/lang/String;)Lretrofit2/Retrofit$Builder;
+
+    invoke-static {}, Lcom/groundhog/multiplayermaster/core/retrofit/af$a;->a()Lcom/groundhog/multiplayermaster/core/retrofit/af$a;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Lretrofit2/Retrofit$Builder;->addConverterFactory(Lretrofit2/Converter$Factory;)Lretrofit2/Retrofit$Builder;
+
+    invoke-static {}, Lretrofit2/adapter/rxjava/RxJavaCallAdapterFactory;->create()Lretrofit2/adapter/rxjava/RxJavaCallAdapterFactory;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Lretrofit2/Retrofit$Builder;->addCallAdapterFactory(Lretrofit2/CallAdapter$Factory;)Lretrofit2/Retrofit$Builder;
+
+    invoke-virtual {v0}, Lretrofit2/Retrofit$Builder;->build()Lretrofit2/Retrofit;
+
+    move-result-object v0
+
+    const-class v1, Lcom/groundhog/multiplayermaster/core/retrofit/r;
+
+    invoke-virtual {v0, v1}, Lretrofit2/Retrofit;->create(Ljava/lang/Class;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/groundhog/multiplayermaster/core/retrofit/r;
+
+    invoke-interface {v0, v4}, Lcom/groundhog/multiplayermaster/core/retrofit/r;->logout(Ljava/lang/String;)Lc/c;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
+.method public static clearSessionCookies()V
+    .locals 3
+
+    invoke-static {}, Lcom/groundhog/multiplayermaster/core/retrofit/af;->c()Lokhttp3/OkHttpClient;
+
+    move-result-object v0
+
+    if-eqz v0, :clear_cookie_preferences
+
+    invoke-virtual {v0}, Lokhttp3/OkHttpClient;->cookieJar()Lokhttp3/CookieJar;
+
+    move-result-object v1
+
+    instance-of v2, v1, Lcom/groundhog/multiplayermaster/core/retrofit/a/a;
+
+    if-eqz v2, :clear_cookie_preferences
+
+    check-cast v1, Lcom/groundhog/multiplayermaster/core/retrofit/a/a;
+
+    invoke-virtual {v1}, Lcom/groundhog/multiplayermaster/core/retrofit/a/a;->a()Ljava/util/Map;
+
+    move-result-object v1
+
+    invoke-interface {v1}, Ljava/util/Map;->clear()V
+
+    :clear_cookie_preferences
+    const-string v0, "user_cookie"
+
+    const/4 v1, 0x0
+
+    invoke-static {v0, v1}, Lcom/groundhog/multiplayermaster/mainexport/a;->a(Ljava/lang/String;I)Landroid/content/SharedPreferences;
+
+    move-result-object v0
+
+    if-eqz v0, :clear_cookies_done
+
+    invoke-interface {v0}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v0
+
+    invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->clear()Landroid/content/SharedPreferences$Editor;
+
+    invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->apply()V
+
+    :clear_cookies_done
+    return-void
+.end method
+
 .method public static c()Lokhttp3/OkHttpClient;
     .locals 1
 
@@ -1487,13 +1624,13 @@
         }
     .end annotation
 
-    const-string v0, "http://mcuser.api.mcpemaster.com"
+    const-string v0, "__PROJETO_MASTER_SERVER_URL__"
 
     invoke-static {v0}, Lcom/groundhog/multiplayermaster/core/retrofit/af;->a(Ljava/lang/String;)Lc/c;
 
     move-result-object v0
 
-    const-string v1, "http://mcuser.api.mcpemaster.com"
+    const-string v1, "__PROJETO_MASTER_SERVER_URL__"
 
     invoke-static {v1}, Lcom/groundhog/multiplayermaster/core/retrofit/af;->a(Ljava/lang/String;)Lc/c;
 
@@ -1503,7 +1640,7 @@
 
     move-result-object v0
 
-    const-string v1, "http://mcuser.api.mcpemaster.com"
+    const-string v1, "__PROJETO_MASTER_SERVER_URL__"
 
     invoke-static {v1}, Lcom/groundhog/multiplayermaster/core/retrofit/af;->a(Ljava/lang/String;)Lc/c;
 
@@ -1513,7 +1650,7 @@
 
     move-result-object v0
 
-    const-string v1, "http://mcuser.api.mcpemaster.com"
+    const-string v1, "__PROJETO_MASTER_SERVER_URL__"
 
     invoke-static {v1}, Lcom/groundhog/multiplayermaster/core/retrofit/af;->a(Ljava/lang/String;)Lc/c;
 

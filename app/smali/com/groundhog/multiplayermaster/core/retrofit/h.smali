@@ -15,7 +15,7 @@
         }
     .end annotation
 
-    const-string v0, "http://friends-1070635995.us-east-1.elb.amazonaws.com"
+    const-string v0, "__PROJETO_MASTER_SERVER_URL__"
 
     int-to-long v2, p2
 
@@ -23,7 +23,7 @@
 
     move-result-object v0
 
-    const-string v1, "http://friends-1070635995.us-east-1.elb.amazonaws.com"
+    const-string v1, "__PROJETO_MASTER_SERVER_URL__"
 
     int-to-long v2, p2
 
@@ -52,13 +52,13 @@
         }
     .end annotation
 
-    const-string v0, "http://usersysapi-59904594.us-east-1.elb.amazonaws.com"
+    const-string v0, "__PROJETO_MASTER_SERVER_URL__"
 
     invoke-static {v0, p0, p1, p2}, Lcom/groundhog/multiplayermaster/core/retrofit/h;->a(Ljava/lang/String;Ljava/lang/String;II)Lc/c;
 
     move-result-object v0
 
-    const-string v1, "http://usersysapi-59904594.us-east-1.elb.amazonaws.com"
+    const-string v1, "__PROJETO_MASTER_SERVER_URL__"
 
     invoke-static {v1, p0, p1, p2}, Lcom/groundhog/multiplayermaster/core/retrofit/h;->a(Ljava/lang/String;Ljava/lang/String;II)Lc/c;
 
@@ -303,7 +303,7 @@
         }
     .end annotation
 
-    const-string v0, "http://friends-1070635995.us-east-1.elb.amazonaws.com"
+    const-string v0, "__PROJETO_MASTER_SERVER_URL__"
 
     int-to-long v2, p2
 
@@ -311,7 +311,7 @@
 
     move-result-object v0
 
-    const-string v1, "http://friends-1070635995.us-east-1.elb.amazonaws.com"
+    const-string v1, "__PROJETO_MASTER_SERVER_URL__"
 
     int-to-long v2, p2
 
@@ -484,13 +484,13 @@
         }
     .end annotation
 
-    const-string v0, "http://friends-1070635995.us-east-1.elb.amazonaws.com"
+    const-string v0, "__PROJETO_MASTER_SERVER_URL__"
 
     invoke-static {v0, p0, p1, p2}, Lcom/groundhog/multiplayermaster/core/retrofit/h;->a(Ljava/lang/String;JI)Lc/c;
 
     move-result-object v0
 
-    const-string v1, "http://friends-1070635995.us-east-1.elb.amazonaws.com"
+    const-string v1, "__PROJETO_MASTER_SERVER_URL__"
 
     invoke-static {v1, p0, p1, p2}, Lcom/groundhog/multiplayermaster/core/retrofit/h;->a(Ljava/lang/String;JI)Lc/c;
 
@@ -588,13 +588,13 @@
         }
     .end annotation
 
-    const-string v0, "http://friends-1070635995.us-east-1.elb.amazonaws.com"
+    const-string v0, "__PROJETO_MASTER_SERVER_URL__"
 
     invoke-static {v0, p0, p1, p2}, Lcom/groundhog/multiplayermaster/core/retrofit/h;->b(Ljava/lang/String;JI)Lc/c;
 
     move-result-object v0
 
-    const-string v1, "http://friends-1070635995.us-east-1.elb.amazonaws.com"
+    const-string v1, "__PROJETO_MASTER_SERVER_URL__"
 
     invoke-static {v1, p0, p1, p2}, Lcom/groundhog/multiplayermaster/core/retrofit/h;->b(Ljava/lang/String;JI)Lc/c;
 
@@ -692,7 +692,7 @@
         }
     .end annotation
 
-    const-string v0, "http://friends-1070635995.us-east-1.elb.amazonaws.com"
+    const-string v0, "__PROJETO_MASTER_SERVER_URL__"
 
     int-to-long v2, p2
 
@@ -700,7 +700,7 @@
 
     move-result-object v0
 
-    const-string v1, "http://friends-1070635995.us-east-1.elb.amazonaws.com"
+    const-string v1, "__PROJETO_MASTER_SERVER_URL__"
 
     int-to-long v2, p2
 
@@ -727,7 +727,7 @@
         }
     .end annotation
 
-    const-string v0, "http://friends-1070635995.us-east-1.elb.amazonaws.com"
+    const-string v0, "__PROJETO_MASTER_SERVER_URL__"
 
     int-to-long v2, p2
 
@@ -735,7 +735,7 @@
 
     move-result-object v0
 
-    const-string v1, "http://friends-1070635995.us-east-1.elb.amazonaws.com"
+    const-string v1, "__PROJETO_MASTER_SERVER_URL__"
 
     int-to-long v2, p2
 

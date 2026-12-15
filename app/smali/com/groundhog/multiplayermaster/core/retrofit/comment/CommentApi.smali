@@ -35,13 +35,13 @@
         }
     .end annotation
 
-    const-string v0, "http://mccomment.java.mcpemaster.com"
+    const-string v0, "__PROJETO_MASTER_SERVER_URL__"
 
     invoke-static {v0, p0, p1, p2}, Lcom/groundhog/multiplayermaster/core/retrofit/comment/CommentApi;->commitCommentInner(Ljava/lang/String;JLjava/lang/String;)Lc/c;
 
     move-result-object v0
 
-    const-string v1, "http://mccomment.java.mcpemaster.com"
+    const-string v1, "__PROJETO_MASTER_SERVER_URL__"
 
     invoke-static {v1, p0, p1, p2}, Lcom/groundhog/multiplayermaster/core/retrofit/comment/CommentApi;->commitCommentInner(Ljava/lang/String;JLjava/lang/String;)Lc/c;
 
@@ -183,7 +183,7 @@
         }
     .end annotation
 
-    const-string v1, "http://mccomment.java.mcpemaster.com"
+    const-string v1, "__PROJETO_MASTER_SERVER_URL__"
 
     move-wide v2, p0
 
@@ -201,7 +201,7 @@
 
     move-result-object v0
 
-    const-string v1, "http://mccomment.java.mcpemaster.com"
+    const-string v1, "__PROJETO_MASTER_SERVER_URL__"
 
     move-wide v2, p0
 
@@ -355,13 +355,13 @@
         }
     .end annotation
 
-    const-string v0, "http://mccomment.lua.mcpemaster.com"
+    const-string v0, "__PROJETO_MASTER_SERVER_URL__"
 
     invoke-static {v0, p0, p1, p2, p3}, Lcom/groundhog/multiplayermaster/core/retrofit/comment/CommentApi;->getCommentInner(Ljava/lang/String;JII)Lc/c;
 
     move-result-object v0
 
-    const-string v1, "http://mccomment.lua.mcpemaster.com"
+    const-string v1, "__PROJETO_MASTER_SERVER_URL__"
 
     invoke-static {v1, p0, p1, p2, p3}, Lcom/groundhog/multiplayermaster/core/retrofit/comment/CommentApi;->getCommentInner(Ljava/lang/String;JII)Lc/c;
 
@@ -386,7 +386,7 @@
         }
     .end annotation
 
-    const-string v1, "http://mccomment.lua.mcpemaster.com"
+    const-string v1, "__PROJETO_MASTER_SERVER_URL__"
 
     move-wide v2, p0
 
@@ -400,7 +400,7 @@
 
     move-result-object v0
 
-    const-string v1, "http://mccomment.lua.mcpemaster.com"
+    const-string v1, "__PROJETO_MASTER_SERVER_URL__"
 
     move-wide v2, p0
 

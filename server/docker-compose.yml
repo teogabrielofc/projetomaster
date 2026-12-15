@@ -1,0 +1,89 @@
+version: '3.8'
+
+services:
+  app:
+    image: teogabriel/projetomaster
+    container_name: multiplayer-master-server
+    ports:
+      - "3000:3000"
+      - "3010:3010"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - GAME_SERVER_HOST=${GAME_SERVER_HOST:-127.0.0.1}
+      - GAME_SERVER_PORT=3010
+      - GAME_ROOM_HOST=${GAME_ROOM_HOST:-}
+      - GAME_POMELO_PORT=3010
+      - DATABASE_URL=postgresql://multiplayer:multiplayer_pass@db:5432/multiplayer_master
+      - JWT_SECRET=your-super-secret-jwt-key-change-in-production
+      - RONGCLOUD_APP_KEY=pkfcgjstfpu88
+      - RONGCLOUD_APP_SECRET=your-rongcloud-secret
+      - JPUSH_APP_KEY=f0c0853a9ce94e6b90e07869
+      - JPUSH_MASTER_SECRET=your-jpush-secret
+      - REDIS_URL=redis://redis:6379
+      - GOOGLE_CLIENT_ID=321574634377-bhkcai4sn0h3cum993sgnestva758i68.apps.googleusercontent.com
+      - GOOGLE_CLIENT_IDS=
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+    stdin_open: true
+    tty: true
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:3000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - multiplayer-network
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  db:
+    image: postgres:15-alpine
+    container_name: multiplayer-master-db
+    environment:
+      - POSTGRES_USER=multiplayer
+      - POSTGRES_PASSWORD=multiplayer_pass
+      - POSTGRES_DB=multiplayer_master
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U multiplayer"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    restart: unless-stopped
+    networks:
+      - multiplayer-network
+
+  redis:
+    image: redis:7-alpine
+    container_name: multiplayer-master-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+    networks:
+      - multiplayer-network
+
+networks:
+  multiplayer-network:
+    driver: bridge
+
+volumes:
+  postgres-data:
+  redis-data:

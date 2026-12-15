@@ -26,11 +26,11 @@
 
     iput v0, p0, Lcom/groundhog/multiplayermaster/view/JpushWebView;->d:I
 
-    const-string v0, "http://mcapi.mcpemaster.com/static/mcbox/addon/topic_%d/topic_%d.html"
+    const-string v0, "__PROJETO_MASTER_SERVER_URL__/static/mcbox/addon/topic_%d/topic_%d.html"
 
     iput-object v0, p0, Lcom/groundhog/multiplayermaster/view/JpushWebView;->f:Ljava/lang/String;
 
-    const-string v0, "http://mcapi.mcpemaster.com/static/mcbox/addon/addonNew.html"
+    const-string v0, "__PROJETO_MASTER_SERVER_URL__/static/mcbox/addon/addonNew.html"
 
     iput-object v0, p0, Lcom/groundhog/multiplayermaster/view/JpushWebView;->g:Ljava/lang/String;
 
@@ -147,7 +147,7 @@
     :goto_0
     iget-object v0, p0, Lcom/groundhog/multiplayermaster/view/JpushWebView;->f:Ljava/lang/String;
 
-    const-string v1, "http://mcapi.mcpemaster.com/static/mcbox/addon/addonNew.html"
+    const-string v1, "__PROJETO_MASTER_SERVER_URL__/static/mcbox/addon/addonNew.html"
 
     invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -216,7 +216,7 @@
     if-nez v0, :cond_1
 
     :cond_0
-    const-string v0, "http://mcapi.mcpemaster.com/static/mcbox/addon/addonNew.html"
+    const-string v0, "__PROJETO_MASTER_SERVER_URL__/static/mcbox/addon/addonNew.html"
 
     iput-object v0, p0, Lcom/groundhog/multiplayermaster/view/JpushWebView;->f:Ljava/lang/String;
 
@@ -312,7 +312,7 @@
     goto :goto_1
 
     :cond_3
-    const-string v0, "http://mcapi.mcpemaster.com/static/mcbox/addon/addonNew.html"
+    const-string v0, "__PROJETO_MASTER_SERVER_URL__/static/mcbox/addon/addonNew.html"
 
     iput-object v0, p0, Lcom/groundhog/multiplayermaster/view/JpushWebView;->f:Ljava/lang/String;
     :try_end_1

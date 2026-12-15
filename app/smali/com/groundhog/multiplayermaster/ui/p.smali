@@ -4056,29 +4056,13 @@
 .method private x()V
     .locals 1
 
-    invoke-static {}, Lcom/groundhog/multiplayermaster/utils/am;->a()Z
-
-    move-result v0
-
-    if-eqz v0, :cond_0
-
-    const-string v0, "----Pomelo"
-
-    invoke-static {v0}, Lcom/b/a/b;->b(Ljava/lang/Object;)V
-
-    invoke-direct {p0}, Lcom/groundhog/multiplayermaster/ui/p;->n()V
-
-    :goto_0
-    return-void
-
-    :cond_0
     const-string v0, "----Http"
 
     invoke-static {v0}, Lcom/b/a/b;->b(Ljava/lang/Object;)V
 
     invoke-direct {p0}, Lcom/groundhog/multiplayermaster/ui/p;->m()V
 
-    goto :goto_0
+    return-void
 .end method
 
 .method private y()V
@@ -4934,9 +4918,9 @@
 
     if-eqz v0, :cond_0
 
+    :cond_0
     invoke-virtual {p0}, Lcom/groundhog/multiplayermaster/ui/p;->c()V
 
-    :cond_0
     const/4 v0, 0x1
 
     sput-boolean v0, Lcom/groundhog/multiplayermaster/ui/p;->b:Z

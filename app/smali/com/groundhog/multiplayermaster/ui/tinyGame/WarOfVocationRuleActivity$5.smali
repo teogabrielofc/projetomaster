@@ -44,7 +44,7 @@
 
     const-string v1, "rawUrl"
 
-    const-string v2, "http://mconlineadmin.multiplayermaster.com/page/mconline/videoPage.do?vName=nbXwpVxX0LQ"
+    const-string v2, "__PROJETO_MASTER_SERVER_URL__/page/mconline/videoPage.do?vName=nbXwpVxX0LQ"
 
     invoke-virtual {v0, v1, v2}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
 
